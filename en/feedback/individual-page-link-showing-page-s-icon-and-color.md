@@ -5,8 +5,9 @@ description: >-
   with its own icon and color, taken from the page properties. It's nice and
   usefull, for example we use page color to repres…
 published: true
-date: '2026-11-23T14:29:15.502Z'
-tags: []
+date: '2026-11-28T23:32:44.330Z'
+tags:
+  - blocks
 editor: markdown
 dateCreated: '2026-11-23T14:29:15.502Z'
 ---
