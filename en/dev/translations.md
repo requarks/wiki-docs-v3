@@ -2,7 +2,7 @@
 title: Translations
 description: Help translating Wiki.js in your language!
 published: true
-date: '2026-10-05T03:04:32.804Z'
+date: '2026-11-29T23:39:35.321Z'
 tags:
   - dev
 editor: markdown
@@ -26,7 +26,7 @@ If you can't find your language in the list, contact us on [Discord](https://dis
 
 # Update Workflow
 
-- New / updated translations can take **up to an hour** to become available to download in your Wiki.js installation.
+- New / updated translations can take **a few hours** to become available to download in your Wiki.js installation.
 
 ## Via the Administration Area
 
