@@ -2,7 +2,7 @@
 title: Custom Blocks
 description: Create your own content blocks
 published: true
-date: '2026-11-20T07:42:08.041Z'
+date: '2026-11-29T18:01:41.559Z'
 tags:
   - dev
 editor: markdown
@@ -172,6 +172,12 @@ export class BlockExampleElement extends LitElement {
      * Whether the content block is used inline or on multiple lines as a block.
      */
     // inline: true,
+
+    /**
+     * Whether the block's body is always page content, edited in place in the Visual editor,
+     * even when it is empty or a single code block.
+     */
+    // container: true,
 
     /**
      * What the editor writes BETWEEN the opening and closing lines when inserting the block — the
@@ -518,6 +524,7 @@ A static `definition` object describes the configuration of the block.
 | description | A short description of the block, shown in the admin and block picker. | `An example block that does X and Y.` |
 | icon | Icon key matching one of the bundled `ultraviolet-*` icons. Use `plugin` by default. | `plugin` |
 | inline | Whether the block is displayed inline (`true`) or as a block (`false` or omit). | `true` |
+| container | Whether the block's body is always page content, edited in place in the Visual editor, even when it is empty or a single code block. | `true` | 
 | template | Sample content that gets inserted between the opening and closing tags of your block. **Omit if not needed.** | `Your content here.` |
 | asciidocTemplate | Sample content but in AsciiDoc syntax. **Omit if the same as template or not needed.** |  |
 | contentEditor | The editor to use to edit the content of the block. **Omit unless your block has nested code that needs an editor.** |  |
