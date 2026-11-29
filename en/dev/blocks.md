@@ -2,7 +2,7 @@
 title: Custom Blocks
 description: Create your own content blocks
 published: true
-date: '2026-11-29T18:01:41.559Z'
+date: '2026-11-29T22:39:25.127Z'
 tags:
   - dev
 editor: markdown
@@ -538,10 +538,13 @@ The `props` attribute describes what the user can change. Only properties define
 | Attribute | Description | Example Value |
 | :-- | :-- | :-- |
 | name | The property key, in camelCase. | `myCustomProperty` |
-| type | The type of the property: `string`, `number`, `boolean`, `select` or `icon` | `string` |
+| type | The type of the property: `string`, `number`, `boolean`, `select`, `file` or `icon` | `string` |
 | label | The human readable title of the property. | `My Custom Property` |
 | hint | A short helper text or description of the property. | `Heading shown above the content. Leave empty for none.` |
 | options | **For select properties only**, an array of strings or objects the user can choose from. | `['abc', 'def', 'ghi']`<br>or<br>`[{ label: 'Option A', value: 'abc'}, {label: 'Option B', value: 'def'}]` |
+| url | **For string properties only**, ensures the value is an address or path. Implied when using type `file`. | `true` |
+| accept | **For file properties only**, a comma-separated list of accepted MIME types (e.g. `application/pdf`), whole kinds (e.g. `image/*`) or extensions (e.g. `.zip`) from the File Manager. | `application/pdf` |
+| required | Whether the field is required | `true` |
 | default | The default value. This should always be set, even if empty, false or 0. | `abc` |
 {.table-leading-col}
 
