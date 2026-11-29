@@ -5,8 +5,9 @@ description: >-
   is no option to choose a file in the wiki. Include Infobox Media Player Index
   PDF Viewer Terminal Recording Maybe a button…
 published: true
-date: '2026-11-25T10:31:14.606Z'
-tags: []
+date: '2026-11-29T23:22:51.584Z'
+tags:
+  - blocks
 editor: markdown
 dateCreated: '2026-11-25T10:29:28.546Z'
 ---
