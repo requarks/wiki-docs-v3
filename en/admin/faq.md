@@ -2,7 +2,7 @@
 title: Troubleshooting / FAQs
 description: Solutions to common issues / Frequently Asked Questions
 published: true
-date: '2026-11-12T09:19:03.388Z'
+date: '2026-11-29T17:56:30.233Z'
 tags: []
 editor: markdown
 dateCreated: '2026-08-19T03:23:08.396Z'
@@ -153,16 +153,6 @@ All documentation is **written by a human**.
 
 ## Are Pull Requests welcomed?
 
-Yes **BUT only for small fixes**. If your PR touches 20 files and adds 500 lines of code, it becomes impossible to review in a reasonable manner, especially when AI can generate them in minutes. It will be rejected in most cases.
+Pull requests are no longer accepted as they were almost all AI generated and it's simply faster for the maintainer to fix the issues / implement new features directly than to review a PR that often use different coding and architecture standards. Many PRs introduced new issues / missed guards because they focused on a specific file rather than having the whole application as the context.
 
-If there's a bug that require major changes to many files, submit a bug report instead. It's easier to create a patch from there, in a way where the maintainer can control the output and review the changes. This is basically a case of "*my AI can replicate your AI work just as quick*", but at least I know how mine works, its limitations and what to review in more details.
-
-For new features / enhancements, open a discussion **FIRST** to sketch out the details before starting any implementation.
-
-## Are Pull Requests with AI generated code accepted?
-
-Yes **BUT** a human must have reviewed the entirety of the proposed code and is fully responsible for it.
-
-- AI brings a significant additional load to project maintainers as each PR must be reviewed by human before merging. The effort needed to create a PR versus the effort needed to review it becomes completely out of balance and isn't sustainable. If you can't be bothered to review your PR and be able to explain it in details, then it's not worth for the maintainers to review it and waste time on it.
-- Because any feature development is now within reach of all users, it's trivial for anyone to submit a niche feature that isn't useful for most users. It's then up to the maintainers to keep this feature up to date and working. Just because your PR is fully working and well constructed, doesn't automatically make it sensible to be included in the project.
-- PRs that are clearly submitted via automated AI bots / agents will be rejected. Simply adding a "Signed-off by: XYZ" at the end and calling it a day doesn't make it right. Take the time to review the code + write the PR description and the project maintainers will take the time to review it.
+In short, this is basically a case of "my AI can replicate your AI work just as quickly", but at least I know how mine works, its limitations and what to review in more details.
