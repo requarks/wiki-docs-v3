@@ -2,7 +2,7 @@
 title: Custom Blocks
 description: Create your own content blocks
 published: true
-date: '2026-11-29T22:39:25.127Z'
+date: '2026-11-29T23:03:05.729Z'
 tags:
   - dev
 editor: markdown
@@ -538,7 +538,7 @@ The `props` attribute describes what the user can change. Only properties define
 | Attribute | Description | Example Value |
 | :-- | :-- | :-- |
 | name | The property key, in camelCase. | `myCustomProperty` |
-| type | The type of the property: `string`, `number`, `boolean`, `select`, `file` or `icon` | `string` |
+| type | The type of the property: `string`, `number`, `boolean`, `select`, `file`, `page`, `folder` or `icon` | `string` |
 | label | The human readable title of the property. | `My Custom Property` |
 | hint | A short helper text or description of the property. | `Heading shown above the content. Leave empty for none.` |
 | options | **For select properties only**, an array of strings or objects the user can choose from. | `['abc', 'def', 'ghi']`<br>or<br>`[{ label: 'Option A', value: 'abc'}, {label: 'Option B', value: 'def'}]` |
