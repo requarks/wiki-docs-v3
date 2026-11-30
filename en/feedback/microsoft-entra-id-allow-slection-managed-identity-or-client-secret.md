@@ -1,13 +1,13 @@
 ---
 title: >-
   Microsoft Entra ID - allow slection: Managed Identity OR Client Secret
-  (Authentication strategies)
+  (Authentication strategy)
 description: >-
   Hi, amazing work on V3! A huuuge ask - is there a possibility to allow
   selection of how Entra authenticates (Managed Identity OR Client Secret) in
   authentication strategies? For me Managed Identity i…
 published: true
-date: '2026-11-30T02:23:44.054Z'
+date: '2026-11-30T02:23:58.486Z'
 tags: []
 editor: markdown
 dateCreated: '2026-11-30T02:16:06.875Z'
