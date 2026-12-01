@@ -7,8 +7,9 @@ description: >-
   selection of how Entra authenticates (Managed Identity OR Client Secret) in
   authentication strategies? For me Managed Identity i…
 published: true
-date: '2026-11-30T02:23:58.486Z'
-tags: []
+date: '2026-12-01T02:19:31.934Z'
+tags:
+  - auth
 editor: markdown
 dateCreated: '2026-11-30T02:16:06.875Z'
 ---
