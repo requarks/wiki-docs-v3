@@ -5,8 +5,9 @@ description: >-
   including notices about stub pages. What I'd like to see is the ability to tag
   a page as a "stub" or "incomplete" page and…
 published: true
-date: '2026-11-25T00:16:34.361Z'
-tags: []
+date: '2026-12-01T02:14:14.327Z'
+tags:
+  - misc
 editor: markdown
 dateCreated: '2026-11-25T00:16:34.361Z'
 ---
