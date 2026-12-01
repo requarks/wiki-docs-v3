@@ -2,7 +2,7 @@
 title: Wiki.js
 description: Official Documentation for 3.x
 published: true
-date: '2026-12-01T02:30:23.909Z'
+date: '2026-12-01T02:31:21.810Z'
 tags: []
 editor: markdown
 dateCreated: '2026-08-10T07:05:24.182Z'
@@ -57,7 +57,7 @@ Check out the [basics](/guide/basics) page to get started.
   color: amber
 - title: Report a Bug
   description: Something is broken?
-  url: https://github.com/requarks/wiki/discussions/categories/3-x-error-bug-report
+  url: https://github.com/requarks/wiki/issues
   icon: 'mdi:bug-outline'
   color: red
 - title: Help / Support
