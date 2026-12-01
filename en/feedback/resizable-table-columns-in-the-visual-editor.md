@@ -5,8 +5,9 @@ description: >-
   prosemirror-tables already ships columnResizing, and the comment above
   tableEditing() in frontend/src/editor/visual/index.js gi…
 published: true
-date: '2026-11-26T17:33:23.913Z'
-tags: []
+date: '2026-12-01T02:19:12.301Z'
+tags:
+  - editing
 editor: markdown
 dateCreated: '2026-11-26T17:33:23.913Z'
 ---
