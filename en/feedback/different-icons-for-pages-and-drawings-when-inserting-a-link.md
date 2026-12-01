@@ -5,8 +5,9 @@ description: >-
   drawing and a page It could be useful to have different icons for drawings and
   pages. Maybe the same icons used to choose a ne…
 published: true
-date: '2026-11-26T12:44:49.532Z'
-tags: []
+date: '2026-12-01T02:23:18.040Z'
+tags:
+  - file-manager
 editor: markdown
 dateCreated: '2026-11-26T12:43:19.236Z'
 ---
