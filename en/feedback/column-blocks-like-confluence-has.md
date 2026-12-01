@@ -1,12 +1,13 @@
 ---
-title: Column blocks like Confluence has
+title: Columns like Confluence has
 description: >-
   Since Confluence is discontinuing its self-hosted Data Center products, our
   team is evaluating alternative wiki engines. Having used Wiki.js 2.x for my
   personal projects for a long time, I recommende…
 published: true
-date: '2026-11-24T10:57:09.627Z'
-tags: []
+date: '2026-12-01T02:11:44.581Z'
+tags:
+  - editing
 editor: markdown
 dateCreated: '2026-11-24T10:42:55.932Z'
 ---
