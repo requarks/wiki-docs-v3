@@ -5,8 +5,9 @@ description: >-
   The flow could look like this: The same group (e.g. users) is allowed to
   suggest changes for a page and to approve them…
 published: true
-date: '2026-11-22T23:18:00.996Z'
-tags: []
+date: '2026-12-01T02:15:12.224Z'
+tags:
+  - misc
 editor: markdown
 dateCreated: '2026-11-22T23:16:04.939Z'
 ---
