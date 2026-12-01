@@ -7,8 +7,9 @@ description: >-
   are no tools for users, groups, settings, storage or sites"). I'd like an
   optional, off-by-default set of tools that lets…
 published: true
-date: '2026-11-25T15:28:37.986Z'
-tags: []
+date: '2026-12-01T02:03:15.025Z'
+tags:
+  - mcp
 editor: markdown
 dateCreated: '2026-11-25T15:28:37.986Z'
 ---
