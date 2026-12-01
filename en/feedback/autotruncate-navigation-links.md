@@ -5,8 +5,9 @@ description: >-
   page title is. If a page title is very long, within navigation the name/title
   containts a line break. I would like to have…
 published: true
-date: '2026-11-25T09:05:04.631Z'
-tags: []
+date: '2026-12-01T02:12:36.931Z'
+tags:
+  - navigation
 editor: markdown
 dateCreated: '2026-11-25T09:05:04.631Z'
 ---
