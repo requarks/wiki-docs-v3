@@ -7,8 +7,9 @@ description: >-
   reviewer as its author. The person who actually wrote the change disappears
   from the page entirely: no mention in the si…
 published: true
-date: '2026-11-25T11:32:42.626Z'
-tags: []
+date: '2026-12-01T02:16:05.439Z'
+tags:
+  - ui
 editor: markdown
 dateCreated: '2026-11-25T11:32:12.188Z'
 ---
