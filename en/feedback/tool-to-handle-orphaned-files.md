@@ -5,8 +5,9 @@ description: >-
   unused assets. Like when he uploads a new version of a PDF file or removes
   outdated assets from a page. In this case there wil…
 published: true
-date: '2026-11-30T07:30:32.031Z'
-tags: []
+date: '2026-12-01T02:20:23.314Z'
+tags:
+  - admin
 editor: markdown
 dateCreated: '2026-11-30T07:30:32.031Z'
 ---
