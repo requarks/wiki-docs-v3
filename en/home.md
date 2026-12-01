@@ -2,7 +2,7 @@
 title: Wiki.js
 description: Official Documentation for 3.x
 published: true
-date: '2026-11-01T02:19:46.540Z'
+date: '2026-12-01T02:30:23.909Z'
 tags: []
 editor: markdown
 dateCreated: '2026-08-10T07:05:24.182Z'
@@ -46,13 +46,6 @@ Check out the [basics](/guide/basics) page to get started.
 ::block-index{path="guide" limit="50" columns="3"}
 ::
 
-# Administration
-
-The administration area [dashboard](/admin/dashboard) is your entry point to managing your wiki.
-
-::block-index{path="admin" limit="50" columns="3"}
-::
-
 # Contribute
 
 ::block-links-grid{minWidth="max(300px, 25% - 1rem)"}
@@ -78,6 +71,13 @@ The administration area [dashboard](/admin/dashboard) is your entry point to man
   icon: 'mdi:heart'
   color: pink
 ```
+::
+
+# Administration
+
+The administration area [dashboard](/admin/dashboard) is your entry point to managing your wiki.
+
+::block-index{path="admin" limit="50" columns="3"}
 ::
 
 # Developers
