@@ -5,8 +5,9 @@ description: >-
   old location and have to be updated by hand:" followed by the title of the
   page. It could be useful to have a list of lin…
 published: true
-date: '2026-11-25T08:28:55.906Z'
-tags: []
+date: '2026-12-01T02:13:43.783Z'
+tags:
+  - file-manager
 editor: markdown
 dateCreated: '2026-11-25T08:28:55.906Z'
 ---
