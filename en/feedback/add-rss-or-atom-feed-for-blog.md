@@ -5,8 +5,9 @@ description: >-
   Site is public: Enable or disable RSS/Atom Feed Site is private: Enable or
   disable, Users can fetch RSS/Atom but must log…
 published: true
-date: '2026-11-30T00:49:15.684Z'
-tags: []
+date: '2026-12-01T02:18:23.114Z'
+tags:
+  - misc
 editor: markdown
 dateCreated: '2026-11-30T00:48:10.360Z'
 ---
