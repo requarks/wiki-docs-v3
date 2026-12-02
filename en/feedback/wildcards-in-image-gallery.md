@@ -5,8 +5,9 @@ description: >-
   configuration for the image gallery. I would like to have the option for
   wildcards in a filename so I can use e.g. a dedicated fold…
 published: true
-date: '2026-12-01T09:58:06.208Z'
-tags: []
+date: '2026-12-02T03:32:53.839Z'
+tags:
+  - blocks
 editor: markdown
 dateCreated: '2026-12-01T09:57:41.889Z'
 ---
