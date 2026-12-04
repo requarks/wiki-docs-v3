@@ -1,15 +1,15 @@
 ---
 title: Justify, center, left, right alignment
 description: >-
-  Could it be possible to have justify, center, left, right text for a text
-  paragraph, two colums ?
+  Could it be possible to have justify, center, left, right text, two colums for
+  a text paragraph ?
 published: true
-date: '2026-12-04T15:37:56.453Z'
+date: '2026-12-04T15:38:12.838Z'
 tags: []
 editor: markdown
 dateCreated: '2026-12-04T15:10:01.996Z'
 ---
 
 Could it be possible to have
-justify, center, left, right text for a text paragraph, two colums ? 
+justify, center, left, right text, two colums for a text paragraph ? 
 
