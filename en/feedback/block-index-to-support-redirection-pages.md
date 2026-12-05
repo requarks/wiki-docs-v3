@@ -5,8 +5,9 @@ description: >-
   available in the given path. It would be great if the index block could use
   redirection pages too. Maybe via an additional p…
 published: true
-date: '2026-12-04T15:45:47.537Z'
-tags: []
+date: '2026-12-05T04:26:21.840Z'
+tags:
+  - blocks
 editor: markdown
 dateCreated: '2026-12-04T15:45:47.537Z'
 ---
