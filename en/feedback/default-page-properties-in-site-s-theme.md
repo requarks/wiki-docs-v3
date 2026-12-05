@@ -5,8 +5,9 @@ description: >-
   page's default properties. There are some page properties (eg. links tab,
   comments) that we just don't use or only need for a…
 published: true
-date: '2026-12-04T21:03:45.623Z'
-tags: []
+date: '2026-12-05T04:24:11.077Z'
+tags:
+  - admin
 editor: markdown
 dateCreated: '2026-12-04T21:03:45.623Z'
 ---
