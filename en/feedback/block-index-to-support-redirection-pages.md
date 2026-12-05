@@ -1,11 +1,11 @@
 ---
-title: Block "Index" to support Redirection pages
+title: Update Index block to support Redirection pages
 description: >-
   Currently the block "Index" does not include Redirection pages if they are
   available in the given path. It would be great if the index block could use
   redirection pages too. Maybe via an additional p…
 published: true
-date: '2026-12-05T04:26:21.840Z'
+date: '2026-12-05T04:26:48.431Z'
 tags:
   - blocks
 editor: markdown
