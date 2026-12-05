@@ -5,8 +5,9 @@ description: >-
   folder operations. I would like to propose the following additional webhook
   events: folder:create folder:rename folder:move…
 published: true
-date: '2026-12-04T13:36:25.647Z'
-tags: []
+date: '2026-12-05T04:30:25.490Z'
+tags:
+  - admin
 editor: markdown
 dateCreated: '2026-12-04T13:36:25.647Z'
 ---
