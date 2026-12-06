@@ -5,8 +5,9 @@ description: >-
   items. But if there are more items, they are just hidden. To avoid having
   additional effort to list the remaining items, I w…
 published: true
-date: '2026-12-04T12:45:31.260Z'
-tags: []
+date: '2026-12-06T00:42:47.295Z'
+tags:
+  - blocks
 editor: markdown
 dateCreated: '2026-12-04T12:45:31.260Z'
 ---
