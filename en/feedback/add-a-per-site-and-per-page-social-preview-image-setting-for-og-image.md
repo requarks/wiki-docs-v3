@@ -5,8 +5,9 @@ description: >-
   og:image can't be set separately from the site logo. What I tried I wanted
   link previews (Discord, Slack, Teams) to show a dedic…
 published: true
-date: '2026-12-05T22:24:56.888Z'
-tags: []
+date: '2026-12-06T00:42:12.376Z'
+tags:
+  - admin
 editor: markdown
 dateCreated: '2026-12-05T22:24:56.888Z'
 ---
