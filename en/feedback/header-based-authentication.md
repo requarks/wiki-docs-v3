@@ -5,8 +5,9 @@ description: >-
   we want it to use the session via header-based auth. not the cookie. It’s a
   reasonable feature request if Envoy already au…
 published: true
-date: '2026-12-03T13:23:17.191Z'
-tags: []
+date: '2026-12-06T00:43:03.632Z'
+tags:
+  - auth
 editor: markdown
 dateCreated: '2026-12-03T13:23:17.191Z'
 ---
