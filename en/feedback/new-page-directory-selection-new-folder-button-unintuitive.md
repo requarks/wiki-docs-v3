@@ -5,8 +5,9 @@ description: >-
   to create the page. If that folder does not exist yet, you need to create it.
   Myself and various other people had a reall…
 published: true
-date: '2026-12-02T19:02:49.917Z'
-tags: []
+date: '2026-12-07T06:33:30.919Z'
+tags:
+  - ui
 editor: markdown
 dateCreated: '2026-12-02T19:02:49.917Z'
 ---
