@@ -2,7 +2,7 @@
 title: Upgrade
 description: How to upgrade to the latest version
 published: true
-date: '2026-11-22T09:44:55.823Z'
+date: '2026-12-09T05:42:50.464Z'
 tags:
   - setup
 editor: markdown
@@ -262,6 +262,9 @@ Because of the major differences between 2.x and 3.x, an in-place upgrade is **N
 > The import is idempotent and can safely be performed multiple times. Existing items will be skipped unless the **Overwrite on conflict** option is checked.
 
 ## Markdown Changes
+
+> [!NOTE]
+> Most of the changes below can be automatically fixed after an import using the **Check and Fix Content** utility, under the **Administration Area** :la:arrow-right: **Utilities** page.
 
 ### Admonitions
 
