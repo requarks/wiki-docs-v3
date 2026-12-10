@@ -5,7 +5,7 @@ description: >-
   users from a group. In larger wikis every "please add X to the Docs team"
   becomes a ticket for an admin. Proposal: an admini…
 published: true
-date: '2026-12-10T00:25:37.397Z'
+date: '2026-12-10T00:29:34.481Z'
 tags: []
 editor: markdown
 dateCreated: '2026-12-10T00:25:37.397Z'
@@ -27,7 +27,8 @@ Diff: https://github.com/requarks/wiki/compare/scarlett...giuliolibrando:wiki:fe
 
 Screenshots:
 
-Admin, Managers tab: https://raw.githubusercontent.com/giuliolibrando/wiki/da053fc297c8fd2d96db3f82b8dd240a190d035c/01-admin-group-managers-tab.png
+Admin, Managers tab: 
+![](https://raw.githubusercontent.com/giuliolibrando/wiki/da053fc297c8fd2d96db3f82b8dd240a190d035c/01-admin-group-managers-tab.png)
 Manager, Profile → Groups: https://raw.githubusercontent.com/giuliolibrando/wiki/da053fc297c8fd2d96db3f82b8dd240a190d035c/04-profile-groups-you-manage.png
 Manager, members dialog: https://raw.githubusercontent.com/giuliolibrando/wiki/da053fc297c8fd2d96db3f82b8dd240a190d035c/05-manager-members-dialog.png
 I'm happy to adapt the approach (for example, a global permission instead of a per-group delegation) if you would prefer.
