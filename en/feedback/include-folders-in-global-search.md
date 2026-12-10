@@ -5,8 +5,9 @@ description: >-
   navigating large wikis with deeply nested folder structures unnecessarily
   difficult. I would like to propose the following imp…
 published: true
-date: '2026-12-02T17:36:18.305Z'
-tags: []
+date: '2026-12-10T06:18:41.560Z'
+tags:
+  - search
 editor: markdown
 dateCreated: '2026-12-02T17:36:18.305Z'
 ---
