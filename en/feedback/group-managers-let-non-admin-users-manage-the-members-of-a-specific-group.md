@@ -5,8 +5,9 @@ description: >-
   users from a group. In larger wikis every "please add X to the Docs team"
   becomes a ticket for an admin. Proposal: an admini…
 published: true
-date: '2026-12-10T00:29:55.491Z'
-tags: []
+date: '2026-12-10T06:17:36.518Z'
+tags:
+  - admin
 editor: markdown
 dateCreated: '2026-12-10T00:25:37.397Z'
 ---
