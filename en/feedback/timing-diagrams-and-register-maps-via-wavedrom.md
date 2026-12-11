@@ -5,8 +5,9 @@ description: >-
   visualiser, which uses JSON-like input and outputs SVG. It would be nice to
   see it in wiki.
 published: true
-date: '2026-12-10T13:20:44.892Z'
-tags: []
+date: '2026-12-11T23:40:23.236Z'
+tags:
+  - blocks
 editor: markdown
 dateCreated: '2026-12-10T13:20:44.892Z'
 ---
