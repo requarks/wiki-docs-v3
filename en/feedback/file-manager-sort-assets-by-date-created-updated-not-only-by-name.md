@@ -5,8 +5,9 @@ description: >-
   lists assets only by name, ascending. The View Options menu offers Browse
   using..., Compact List, Show Folders and List Fol…
 published: true
-date: '2026-12-10T17:27:15.778Z'
-tags: []
+date: '2026-12-11T23:41:12.701Z'
+tags:
+  - file-manager
 editor: markdown
 dateCreated: '2026-12-10T17:27:15.778Z'
 ---
