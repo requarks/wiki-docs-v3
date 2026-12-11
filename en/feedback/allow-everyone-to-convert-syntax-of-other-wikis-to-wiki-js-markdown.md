@@ -5,8 +5,9 @@ description: >-
   old wiki is a DokuWiki but we did not want to bulk import everything because
   there is a lot of outdated pages there. Instea…
 published: true
-date: '2026-12-02T19:11:45.549Z'
-tags: []
+date: '2026-12-11T23:41:32.653Z'
+tags:
+  - editing
 editor: markdown
 dateCreated: '2026-12-02T19:11:45.549Z'
 ---
