@@ -2,7 +2,7 @@
 title: Requirements
 description: Prerequisites to install Wiki.js
 published: true
-date: '2026-11-15T03:37:01.206Z'
+date: '2026-12-12T09:47:22.322Z'
 tags:
   - setup
 editor: markdown
@@ -74,6 +74,7 @@ Wiki.js requires a [PostgreSQL](https://www.postgresql.org) database. It is not 
 
 Supported versions:
 
+- **PostgreSQL 19**
 - **PostgreSQL 18**
 - **PostgreSQL 17**
 
