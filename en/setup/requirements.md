@@ -2,7 +2,7 @@
 title: Requirements
 description: Prerequisites to install Wiki.js
 published: true
-date: '2026-12-12T09:47:22.322Z'
+date: '2026-12-12T09:48:01.302Z'
 tags:
   - setup
 editor: markdown
@@ -101,7 +101,7 @@ The following browsers are supported:
 - Apple Safari *(including iOS version)*
 
 > [!NOTE]
-> Only the latest stable version of these browsers is supported.
+> Only the latest stable version of these browsers are supported.
 
 # Reverse Proxy
 
