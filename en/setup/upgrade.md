@@ -2,7 +2,7 @@
 title: Upgrade
 description: How to upgrade to the latest version
 published: true
-date: '2026-12-09T05:42:50.464Z'
+date: '2026-12-15T00:54:20.214Z'
 tags:
   - setup
 editor: markdown
@@ -10,7 +10,8 @@ dateCreated: '2026-08-11T05:04:17.122Z'
 ---
 
 > [!IMPORTANT]
-> While upgrades are generally safe and it's very unlikely that it would result in data loss, **it's your responsibility to have a proper backup of your database before performing an upgrade**. Note that it's not possible to go back to a previous version of Wiki.js once the database schema has been upgraded.
+> - While upgrades are generally safe and it's very unlikely that it would result in data loss, **it's your responsibility to have a proper backup of your database before performing an upgrade**. Note that it's not possible to go back to a previous version of Wiki.js once the database schema has been upgraded.
+> - Always read the [release notes](https://github.com/requarks/wiki/releases) for important info before upgrading.
 
 # In-place upgrade
 
