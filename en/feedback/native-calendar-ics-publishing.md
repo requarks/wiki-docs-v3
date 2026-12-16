@@ -5,7 +5,7 @@ description: >-
   people of upcoming events and other activities. This is possible by each page
   optionally exposing an .ics feed that people…
 published: true
-date: '2026-12-16T18:58:02.008Z'
+date: '2026-12-16T18:58:28.464Z'
 tags: []
 editor: markdown
 dateCreated: '2026-12-16T18:55:05.732Z'
@@ -20,4 +20,4 @@ There could be two different URLs exposed, one public one for read-only access a
 
 Content blocks to make use of calendars (Month, next few events in a list) would be a bonus but not strictly required at the beginning.
 
-Would it be possible to add something of similar scope? Thanks!
+Thanks for your efforts!
