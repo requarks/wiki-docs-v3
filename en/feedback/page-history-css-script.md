@@ -1,14 +1,26 @@
 ---
-title: Page History - CSS & Script
+title: Page History - Restore CSS and JavaScript
 description: >-
-  We have lot of pages with their own script and css. In the history after we
-  recall the previous version the script and css are NOT restored only the
-  content. Would be good to restore the whole page p…
+  We have many Wiki.js pages that use custom JavaScript and CSS to provide
+  interactive functionality. Currently, when restoring a previous version from
+  Page History, only the page content is restored.…
 published: true
-date: '2026-12-17T11:44:55.259Z'
+date: '2026-12-17T12:04:27.719Z'
 tags: []
 editor: markdown
 dateCreated: '2026-12-17T11:30:56.196Z'
 ---
 
-We have lot of pages with their own script and css. In the history after we recall the previous version the script and css are NOT restored only the content. Would be good to restore the whole page parameters.
+
+We have many Wiki.js pages that use custom JavaScript and CSS to provide interactive functionality.
+Currently, when restoring a previous version from Page History, only the page content is restored. The page-specific JavaScript and CSS are not restored to their previous versions.
+This is particularly problematic when changes to a script or stylesheet cause something to stop working, as there is no easy way to revert those changes using Page History.
+Suggested improvement:
+Page History should store and restore the complete page state, including:
+
+- Page content
+- Custom JavaScript (Page Script)
+- Custom CSS (Page Styles)
+- Other page-specific settings
+Ideally, users should also be able to choose whether to restore the entire page or only specific components, such as the content, JavaScript, or CSS.
+
