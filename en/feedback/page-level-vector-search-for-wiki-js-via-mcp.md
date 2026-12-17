@@ -2,16 +2,16 @@
 title: Page-Level Vector Search for Wiki.js via MCP
 description: >-
   Add vector indexing and expose semantic search as a tool that MCP clients can
-  call? Index each Markdown page as a single chunk, without splitting it into
+  call: Index each Markdown page as a single chunk, without splitting it into
   sections. That way, when a page matches a que…
 published: true
-date: '2026-12-17T01:59:53.065Z'
+date: '2026-12-17T02:00:17.216Z'
 tags: []
 editor: markdown
 dateCreated: '2026-12-17T01:45:23.351Z'
 ---
 
- Add vector indexing and expose semantic search as a tool that MCP clients can call? Index each Markdown page as a single chunk, without splitting it into sections. That way, when a page matches a query, the AI assistant can read it in context.
+ Add vector indexing and expose semantic search as a tool that MCP clients can call: Index each Markdown page as a single chunk, without splitting it into sections. That way, when a page matches a query, the AI assistant can read it in context.
 
 For example, asking “How do I sign in after losing my phone?” could surface the “MFA Recovery” page even if it uses different wording. The MCP tool could return the page title, Markdown content, and source link so the assistant can cite it.
 
