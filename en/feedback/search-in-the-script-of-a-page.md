@@ -1,14 +1,19 @@
 ---
-title: Search in the Script of a Page
+title: Ctrl+F does not search within the Page Script or CSS Editor
 description: >-
-  When I work in the script editor of a page I can not use the browser search
-  (CTRL+F) for searching something in the script. It searches the content of the
-  page in the background. It makes me really d…
+  When editing a page's JavaScript or CSS, pressing Ctrl+F activates the
+  browser's search function, which searches the page content in the background
+  instead of the code currently being edited. This is…
 published: true
-date: '2026-12-17T12:01:30.560Z'
+date: '2026-12-17T12:02:35.228Z'
 tags: []
 editor: markdown
 dateCreated: '2026-12-17T11:40:31.706Z'
 ---
 
-When I work in the script editor of a page I can not use the browser search (CTRL+F) for searching something in the script. It searches the content of the page in the background. It makes me really difficult to find the right place where I would like to change something.
+
+When editing a page's JavaScript or CSS, pressing Ctrl+F activates the browser's search function, which searches the page content in the background instead of the code currently being edited.
+This is particularly frustrating when working with large JavaScript files or CSS stylesheets, as it makes finding specific functions, variables, or selectors unnecessarily difficult.
+Suggested improvement:
+When the Page Script or CSS Editor has focus, Ctrl+F should search within the editor's content rather than the underlying page.
+
