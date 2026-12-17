@@ -5,8 +5,9 @@ description: >-
   do not necessarily need an associated page of their own. However, when a user
   clicks such a folder in the breadcrumb bar…
 published: true
-date: '2026-12-16T07:34:22.599Z'
-tags: []
+date: '2026-12-17T04:08:03.444Z'
+tags:
+  - navigation
 editor: markdown
 dateCreated: '2026-12-16T07:34:22.599Z'
 ---
