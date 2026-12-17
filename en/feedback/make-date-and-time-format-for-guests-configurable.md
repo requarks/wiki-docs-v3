@@ -5,8 +5,9 @@ description: >-
   visits the wiki always the american format is used. This leads to mixed
   language displays on the German version of artic…
 published: true
-date: '2026-12-15T18:42:51.209Z'
-tags: []
+date: '2026-12-17T03:36:02.349Z'
+tags:
+  - ui
 editor: markdown
 dateCreated: '2026-12-15T18:42:51.209Z'
 ---
