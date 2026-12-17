@@ -5,8 +5,9 @@ description: >-
   people of upcoming events and other activities. This is possible by each page
   optionally exposing an .ics feed that people…
 published: true
-date: '2026-12-16T18:58:28.464Z'
-tags: []
+date: '2026-12-17T04:09:27.636Z'
+tags:
+  - misc
 editor: markdown
 dateCreated: '2026-12-16T18:55:05.732Z'
 ---
