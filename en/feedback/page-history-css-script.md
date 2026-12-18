@@ -5,8 +5,9 @@ description: >-
   interactive functionality. Currently, when restoring a previous version from
   Page History, only the page content is restored.…
 published: true
-date: '2026-12-17T12:04:27.719Z'
-tags: []
+date: '2026-12-18T01:46:02.403Z'
+tags:
+  - misc
 editor: markdown
 dateCreated: '2026-12-17T11:30:56.196Z'
 ---
