@@ -5,8 +5,9 @@ description: >-
   page or a runbook), the user still has to open the page in a browser and click
   Watch to get notifications on edits or commen…
 published: true
-date: '2026-12-19T23:45:34.302Z'
-tags: []
+date: '2026-12-20T09:43:01.139Z'
+tags:
+  - mcp
 editor: markdown
 dateCreated: '2026-12-19T23:45:34.302Z'
 ---
