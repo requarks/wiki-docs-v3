@@ -5,8 +5,9 @@ description: >-
   listcomments. Neither searchpages nor recentchanges includes a comment count,
   and there is no site-wide way to find recent d…
 published: true
-date: '2026-12-19T23:46:48.014Z'
-tags: []
+date: '2026-12-20T09:42:54.354Z'
+tags:
+  - mcp
 editor: markdown
 dateCreated: '2026-12-19T23:46:48.014Z'
 ---
