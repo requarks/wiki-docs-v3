@@ -5,8 +5,9 @@ description: >-
   adds additional friction. For this reason, nobody else in my household wants
   to use wikijs. Would it be an option to add a "…
 published: true
-date: '2026-12-19T07:24:54.807Z'
-tags: []
+date: '2026-12-20T09:43:23.370Z'
+tags:
+  - file-manager
 editor: markdown
 dateCreated: '2026-12-19T07:13:41.784Z'
 ---
