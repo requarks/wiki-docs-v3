@@ -5,8 +5,10 @@ description: >-
   block theme does not change when you switch to dark mode. The bright code
   blocks stay light against the dark interface a…
 published: true
-date: '2026-12-18T11:30:21.394Z'
-tags: []
+date: '2026-12-20T09:44:01.414Z'
+tags:
+  - admin
+  - ui
 editor: markdown
 dateCreated: '2026-12-18T11:30:21.394Z'
 ---
