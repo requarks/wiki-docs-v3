@@ -7,8 +7,9 @@ description: >-
   fallback wildcard hostname, which is not secure" banner for every site whose
   hostname is . It cannot be dismissed, and it stays…
 published: true
-date: '2026-12-18T15:13:27.559Z'
-tags: []
+date: '2026-12-20T09:41:07.599Z'
+tags:
+  - admin
 editor: markdown
 dateCreated: '2026-12-18T15:13:27.559Z'
 ---
