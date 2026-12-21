@@ -2,7 +2,7 @@
 title: Installation
 description: How to install Wiki.js
 published: true
-date: '2026-12-21T05:25:01.313Z'
+date: '2026-12-21T05:30:42.210Z'
 tags:
   - setup
 editor: markdown
@@ -40,7 +40,7 @@ ghcr.io/requarks/wiki:3.11
 
 All images are built for these architectures:
 - **linux/amd64** *(Intel / AMD CPUs)*
-- **linux/arm64** *(Apple silicon, Gravitron, Raspberry Pi, etc.)*
+- **linux/arm64** *(Apple silicon, Cobalt, Gravitron, Raspberry Pi, etc.)*
 
 All images are also available from DockerHub as a fallback (e.g. `requarks/wiki:3`).
 
