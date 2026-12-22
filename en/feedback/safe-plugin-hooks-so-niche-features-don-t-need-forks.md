@@ -5,7 +5,7 @@ description: >-
   need? For some context, I’d like to switch from DokuWiki to Wiki.js for our
   hackerspace, but a few features we’d really m…
 published: true
-date: '2026-12-21T21:50:40.943Z'
+date: '2026-12-22T01:26:42.243Z'
 tags: []
 editor: markdown
 dateCreated: '2026-12-21T21:50:40.943Z'
@@ -30,3 +30,5 @@ I know plugins can go badly, WordPress being the obvious example, so maybe somet
 A first step could be a single hook for missing pages plus one spot above the article, which would be enough for the language fallback in our case.
 
 Is that something you’d consider? And if so, would you want to discuss it more together and work on an RFC or something similar? I’ve been pondering which wiki to use for quite a while now and with the release of the v3 I think Wiki.js has the best foundations, and it sounds like having a properly checked/constrained plugin system would allow people to make the best out of it.
+
+edit: testing a Clauded prototype of it at https://github.com/maximeborges/wiki-js if anybody is curious how this could look like; but I didn't spend enough time in the Wiki.js code base to properly review it in any decent amount of time, so that's more of a demo to discuss ideas around.
