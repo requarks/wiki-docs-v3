@@ -2,7 +2,7 @@
 title: Custom Blocks
 description: Create your own content blocks
 published: true
-date: '2026-11-29T23:03:05.729Z'
+date: '2026-12-23T07:52:10.483Z'
 tags:
   - dev
 editor: markdown
@@ -528,6 +528,8 @@ A static `definition` object describes the configuration of the block.
 | template | Sample content that gets inserted between the opening and closing tags of your block. **Omit if not needed.** | `Your content here.` |
 | asciidocTemplate | Sample content but in AsciiDoc syntax. **Omit if the same as template or not needed.** |  |
 | contentEditor | The editor to use to edit the content of the block. **Omit unless your block has nested code that needs an editor.** |  |
+| contentBody | Whether the body is folded or displayed when used in conjonction with contentEditor. **Omit unless you need to override the default behavior.** |  |
+| csp | Object of fetch directives, up to 20. **Omit unless your block needs to add directives to the Content-Security-Policy of the site.** |  |
 | props | An array of properties the user can configure when inserting your block. **[See reference below](#props).** | `[]` |
 {.table-leading-col}
 
