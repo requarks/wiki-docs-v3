@@ -7,8 +7,9 @@ description: >-
   libraries" button opens libraries.excalidraw.com, but clicking "Add to
   Excalidraw" there does not add anything to the wiki. Librar…
 published: true
-date: '2026-12-23T09:57:25.047Z'
-tags: []
+date: '2026-12-23T10:04:15.482Z'
+tags:
+  - editing
 editor: markdown
 dateCreated: '2026-12-23T09:57:25.047Z'
 ---
