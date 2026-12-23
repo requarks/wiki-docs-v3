@@ -2,7 +2,7 @@
 title: Custom Blocks
 description: Create your own content blocks
 published: true
-date: '2026-12-23T07:52:10.483Z'
+date: '2026-12-23T08:04:43.064Z'
 tags:
   - dev
 editor: markdown
@@ -200,6 +200,24 @@ export class BlockExampleElement extends LitElement {
      * props form has nothing to say about — a diagram, a drawing. Most blocks name none.
      */
     // contentEditor: 'code',
+
+    /**
+     * Whether the body `contentEditor` edits is drawn (`canvas`: folded away in the source editors,
+     * editor opened as soon as the block is inserted) or read (`text`: left as it is). Leave it out
+     * unless the default is wrong: `text` for the `code` editor, `canvas` for any other.
+     */
+    // contentBody: 'text',
+
+    /**
+     * Hosts the block loads from, added to the Content-Security-Policy of every site that has it
+     * switched on — by fetch directive, up to 20 sources each. Only `https://` and `wss://` origins
+     * are kept, plus `{{origin:prop}}`: the origin of the URL in that prop, as the site sets it.
+     * Leave it out for a block that loads nothing from another host.
+     */
+    // csp: {
+    //   'img-src': ['https://images.example.com'],
+    //   'frame-src': ['{{origin:server}}']
+    // },
 
     /**
      * The authorable attributes, which the picker turns into a form and the server turns into the
@@ -528,8 +546,8 @@ A static `definition` object describes the configuration of the block.
 | template | Sample content that gets inserted between the opening and closing tags of your block. **Omit if not needed.** | `Your content here.` |
 | asciidocTemplate | Sample content but in AsciiDoc syntax. **Omit if the same as template or not needed.** |  |
 | contentEditor | The editor to use to edit the content of the block. **Omit unless your block has nested code that needs an editor.** |  |
-| contentBody | Whether the body is folded or displayed when used in conjonction with contentEditor. **Omit unless you need to override the default behavior.** |  |
-| csp | Object of fetch directives, up to 20. **Omit unless your block needs to add directives to the Content-Security-Policy of the site.** |  |
+| contentBody | Whether the body is folded (`canvas`) or displayed (`text`) when used in conjunction with contentEditor. **Omit unless you need to override the default behavior.** |  |
+| csp | Object of fetch directives, up to 20 sources per directive. **Omit unless your block needs to add directives to the Content-Security-Policy of the site.** |  |
 | props | An array of properties the user can configure when inserting your block. **[See reference below](#props).** | `[]` |
 {.table-leading-col}
 
@@ -623,6 +641,83 @@ A worker is loaded by URL rather than imported, so it cannot be part of the bund
 ```js
 new URL('block-example.worker.js', import.meta.url).href
 ```
+
+## Content Editor
+
+A block whose body is something drawn rather than typed, such as a diagram, can offer an **Edit Content** button that opens a full-screen editor for it. Name the editor in the definition with `contentEditor`:
+
+| Value | Editor |
+| :-- | :-- |
+| `code` | The built-in code editor, with a live preview of the block. |
+| `drawio` | The built-in draw.io editor. |
+| `block-example` | Your own editor, provided by the block itself. **Name it after your block to avoid collision with other blocks**. |
+{.table-leading-col}
+
+The body must be a single fenced code block, so start your `template` with one:
+
+```js
+static definition = {
+  block: 'example',
+  // ...
+  template: '```xml\n<diagram />\n```',
+  contentEditor: 'block-example'
+}
+```
+
+### Your own editor
+
+Add a static `createEditor()` method to your block, which loads the editor from a separate file. Because of the dynamic `import()`, readers viewing a page never download it, only authors opening the editor:
+
+```js
+export class BlockExampleElement extends LitElement {
+  static async createEditor(container, options) {
+    const { createEditor } = await import('./editor.js')
+    return createEditor(container, options)
+  }
+  // ...
+}
+```
+
+Then write `editor.js` alongside `component.js`. It receives an empty element filling the screen and the body as text, and gives text back:
+
+```js title=editor.js
+export async function createEditor(container, { value, onChange, onApply }) {
+  const textarea = document.createElement('textarea')
+  textarea.value = value
+  textarea.style.cssText = 'width: 100%; height: 100%'
+  textarea.addEventListener('input', () => onChange(textarea.value))
+  container.append(textarea)
+
+  return {
+    destroy() {
+      textarea.remove()
+    }
+  }
+}
+```
+
+| Option | Description |
+| :-- | :-- |
+| value | The body: the text inside the fence. |
+| params | The block's props, as set on the page. |
+| block | The block's definition, as installed. |
+| lang | The fence's language, e.g. `xml`. |
+| locale | The interface language of the author, e.g. `en`. |
+| dark | Whether the wiki is in dark mode. |
+| onChange(text) | Call with the whole new body whenever it changes. |
+| onApply(text) | Call to apply and close, e.g. from a Save button of your own. `text` is optional. |
+{.table-leading-col}
+
+The returned object must have a `destroy()` method, called when the editor closes. It can also have a `getValue()` method, which may be async, called when the author clicks **Apply**. Use it instead of `onChange` when producing the text is expensive. If it throws, nothing is applied and the editor stays open.
+
+### Canvas or text
+
+By default, a body edited with your own editor is treated as a **canvas**: it is folded away in the Markdown and AsciiDoc editors, and the editor opens as soon as the block is inserted. If the body is text people read and type in place, set `contentBody: 'text'` to keep it unfolded.
+
+> [!TIP]
+> - **Keep heavy libraries in `editor.js`**, never imported at the top of `component.js`, which every reader downloads.
+> - **Attach a shadow root to the container** (`container.attachShadow({ mode: 'open' })`) and put the editor's styles in it, so they can't restyle the wiki.
+> - **Declare any host the editor loads from** in `csp`, or sites enforcing a Content-Security-Policy will block it.
 
 ## Assets
 
