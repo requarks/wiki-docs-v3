@@ -2,7 +2,7 @@
 title: Editors
 description: Manage editors and their configuration
 published: true
-date: '2026-10-26T02:05:48.613Z'
+date: '2026-12-24T15:11:42.494Z'
 tags:
   - admin
 editor: markdown
@@ -29,6 +29,14 @@ The alternative plain-text editor using AsciiDoc syntax.
 | Math | Typeset LaTeX written with `latexmath:[…]` or `stem:[…]` within a line of text, and in `[latexmath]` or `[stem]` blocks, with the KaTeX or MathJax content block. stem always means LaTeX, and AsciiMath is shown as its source. When off, every formula is shown as its source. | `KaTeX` | That block ([KaTeX](/guide/blocks/katex) or [Mathjax](/guide/blocks/mathjax)) must also be enabled under Content Blocks. |
 | Show minimap | Show a zoomed-out overview of the whole document along the right edge of the editor, for scrolling through long pages. | `false` |  |
 {.table-leading-col}
+
+# Base Editor
+
+Create a small database of columns (fields) and rows (records), displayed through different views.
+
+### Configuration
+
+*There's no configuration for this editor.*
 
 # Blog
 
