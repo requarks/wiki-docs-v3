@@ -2,7 +2,7 @@
 title: Permissions
 description: Manage access to your pages
 published: true
-date: '2026-11-14T08:42:44.068Z'
+date: '2026-12-24T15:17:44.492Z'
 tags:
   - admin
 editor: markdown
@@ -81,6 +81,7 @@ One or more permissions can be selected for a page rule:
 | Manage Glossary | `manage:glossary` | Can create, edit and delete glossary entries. |  |
 | Read Live Notes | `read:notes` | Can view live notes from a shared link. | Assumes the site primary locale. |
 | Write Live Notes | `write:notes` | Can create and contribute to live notes. Can delete own notes. | Assumes the site primary locale. |
+| Create Data Rooms | `write:datarooms` | Can create data rooms, and share them with people inside and outside the wiki. | Assumes the site primary locale.<br>Finding users and groups to share with also requires the **List Users** and **List Groups** [global permissions](#global-permissions). |
 {.table-leading-col}
 
 ## Site Filter
