@@ -5,8 +5,9 @@ description: >-
   Proposition: add an option in the locale menu to default to the default
   language page i fit's not available in the one the u…
 published: true
-date: '2026-12-25T14:48:50.167Z'
-tags: []
+date: '2026-12-26T13:20:46.659Z'
+tags:
+  - navigation
 editor: markdown
 dateCreated: '2026-12-25T14:48:50.167Z'
 ---
