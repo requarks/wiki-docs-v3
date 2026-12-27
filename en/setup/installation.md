@@ -2,7 +2,7 @@
 title: Installation
 description: How to install Wiki.js
 published: true
-date: '2026-12-24T10:06:00.152Z'
+date: '2026-12-27T10:23:59.165Z'
 tags:
   - setup
 editor: markdown
@@ -31,8 +31,8 @@ It's recommended to use the **major** version, unless you have a specific requir
 ghcr.io/requarks/wiki:3
 
 # or using a specific version:
-ghcr.io/requarks/wiki:3.12.0
-ghcr.io/requarks/wiki:3.12
+ghcr.io/requarks/wiki:3.13.0
+ghcr.io/requarks/wiki:3.13
 ```
 
 > [!CAUTION]
