@@ -5,8 +5,9 @@ description: >-
   important feature is still missing: score playback. ABCJS actually supports
   synthesized sound playback, it only needs a p…
 published: true
-date: '2026-12-28T11:29:35.607Z'
-tags: []
+date: '2026-12-28T16:18:38.502Z'
+tags:
+  - blocks
 editor: markdown
 dateCreated: '2026-12-28T11:29:35.607Z'
 ---
