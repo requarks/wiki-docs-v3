@@ -5,8 +5,9 @@ description: >-
   as a flat list. When a section contains subfolders, their pages are not
   grouped or visually separated, so readers can't…
 published: true
-date: '2026-12-28T11:09:22.831Z'
-tags: []
+date: '2026-12-28T16:19:37.584Z'
+tags:
+  - blocks
 editor: markdown
 dateCreated: '2026-12-28T11:09:22.831Z'
 ---
