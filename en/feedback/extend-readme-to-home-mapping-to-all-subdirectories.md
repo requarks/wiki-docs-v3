@@ -5,8 +5,9 @@ description: >-
   management, with Wiki.js providing a read-only interface. I would like the
   existing README-to-home mapping option to work recurs…
 published: true
-date: '2026-12-29T11:28:25.394Z'
-tags: []
+date: '2026-12-29T15:22:55.262Z'
+tags:
+  - misc
 editor: markdown
 dateCreated: '2026-12-29T11:28:25.394Z'
 ---
