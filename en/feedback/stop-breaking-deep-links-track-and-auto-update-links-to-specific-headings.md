@@ -5,8 +5,9 @@ description: >-
   to it update automatically. Linking to a specific heading doesn't work the
   same way. You have to enter a custom URL like…
 published: true
-date: '2026-12-29T08:28:41.680Z'
-tags: []
+date: '2026-12-29T15:23:11.354Z'
+tags:
+  - navigation
 editor: markdown
 dateCreated: '2026-12-29T08:26:56.038Z'
 ---
