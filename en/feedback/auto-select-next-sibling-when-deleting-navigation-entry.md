@@ -5,8 +5,9 @@ description: >-
   entry. This is especially bothersome when trying to delete a lot at the same
   time. I would propose that the next item tha…
 published: true
-date: '2026-12-29T14:02:12.729Z'
-tags: []
+date: '2026-12-29T15:22:38.849Z'
+tags:
+  - navigation
 editor: markdown
 dateCreated: '2026-12-29T14:02:12.729Z'
 ---
