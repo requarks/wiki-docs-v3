@@ -5,7 +5,7 @@ description: >-
   to it update automatically. Linking to a specific heading doesn't work the
   same way. You have to enter a custom URL like…
 published: true
-date: '2026-12-29T08:26:56.038Z'
+date: '2026-12-29T08:28:41.680Z'
 tags: []
 editor: markdown
 dateCreated: '2026-12-29T08:26:56.038Z'
@@ -15,7 +15,8 @@ Wiki.js handles internal page links well. When you move a page, links pointing t
 
 Proposal: Let users pick both a page and a specific heading when inserting an internal link.
 
-Store a stable reference to both the page and the heading instead of relying on a raw path and slug. That way moving the page or renaming the heading keeps existing links working automatically.
+Store a stable reference to both the page and the heading instead of relying on a raw path and slug. That way moving the page or renaming the heading keeps existing links working automatically. Such a reference could be a random alphanumerical string ID or something else.
+
 Keep the link target separate from the display text, so updating the target never rewrites sentences on other pages. When a heading with incoming links is removed or replaced in a way the editor cannot track, warn the user on save and show every page that references it.
 From that view, offer a few simple bulk actions: retarget those links to another heading or page, drop the anchor so they link to the parent page instead, or leave them flagged as broken for manual cleanup later.
 
