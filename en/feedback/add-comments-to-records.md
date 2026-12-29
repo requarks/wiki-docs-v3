@@ -5,8 +5,9 @@ description: >-
   missing is the ability to comment on records like what is usual for comparable
   tools. Now I'm having to put comments in a l…
 published: true
-date: '2026-12-29T08:06:33.251Z'
-tags: []
+date: '2026-12-29T15:13:42.647Z'
+tags:
+  - bases
 editor: markdown
 dateCreated: '2026-12-29T08:06:33.251Z'
 ---
