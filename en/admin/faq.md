@@ -2,7 +2,7 @@
 title: Troubleshooting / FAQs
 description: Solutions to common issues / Frequently Asked Questions
 published: true
-date: '2026-11-29T17:56:30.233Z'
+date: '2026-12-30T17:34:40.839Z'
 tags: []
 editor: markdown
 dateCreated: '2026-08-19T03:23:08.396Z'
@@ -149,7 +149,7 @@ Yes. Claude by Anthropic was used **as a coding assistant**. However, it was alw
 
 Nothing was "vibe-coded" or done using AI agents left on their own. This is a recipe for disaster and a great way to end up with insecure, buggy and unmaintainable software.
 
-All documentation is **written by a human**.
+Claude Mythos is also used for security analysis.
 
 ## Are Pull Requests welcomed?
 
