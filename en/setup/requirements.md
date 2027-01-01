@@ -2,7 +2,7 @@
 title: Requirements
 description: Prerequisites to install Wiki.js
 published: true
-date: '2026-12-12T09:48:01.302Z'
+date: '2027-01-01T20:37:00.345Z'
 tags:
   - setup
 editor: markdown
@@ -107,24 +107,55 @@ The following browsers are supported:
 
 If your wiki is going to be behind a reverse proxy (e.g. nginx, Cloudflare Tunnel, etc.), you **MUST** ensure that:
 
-- The following X-Forwarded-* headers are set:
+- The following headers are sent to Wiki.js:
+  - `Host` *(the original hostname, as entered by the visitor)*
   - `X-Forwarded-Proto`
-  - `X-Forwarded-Host`
   - `X-Forwarded-For`
 - WebSockets upgrades are allowed through.
-- Once Wiki.js is installed, go to **Administration Area** :la:arrow-right: **Security** and enable the **Trust X-Forwarded-\* Proxy Headers** option.
+- Once Wiki.js is installed, go to **Administration Area** :la:arrow-right: **Security** :la:arrow-right: **Reverse Proxy** and select the option that matches your setup:
 
-This is necessary for authentication, rate limiting, audit log and live collaboration to function correctly. See below for example reverse proxy configurations:
+| Option | When to use it |
+| :-- | :-- |
+| No Proxy | Visitors connect directly to the wiki. This is the default. |
+| Proxy on the Same Server | The proxy and the wiki are both installed on the same server, without containers. |
+| Docker, Kubernetes or a Load Balancer | There is a single proxy and its address can change, e.g. a proxy in a container, an ingress controller or a cloud load balancer. Also use it if only the wiki runs in a container. |
+| Proxy on Another Server | The proxy is on its own server, with an address that doesn't change. |
+| Cloudflare | Cloudflare connects directly to the wiki, without a tunnel. |
+| Cloudflare and Your Own Proxy | Cloudflare connects to your own proxy, which then connects to the wiki. |
+| Something Else | Any other setup, e.g. several proxies or another CDN. |
+{.table-leading-col}
+
+This is necessary for authentication, rate limiting, audit log and live collaboration to function correctly.
+
+> [!TIP]
+> Look at the **What the Wiki Sees** section on the same page before applying your changes. If it shows your own IP address, you selected the right option.
+
+> [!WARNING]
+> With the **Docker, Kubernetes or a Load Balancer** option, make sure the wiki can **only** be reached through your proxy. Otherwise, a visitor connecting to it directly can pretend to come from any address.
+
+> [!NOTE]
+> If your proxy can't send the original `Host` header, have it set the `X-Forwarded-Host` header instead and enable the **Trust the Forwarded Hostname** option. Leave it disabled in all other cases.
+
+If you selected the wrong option and nobody can login anymore, use the [`set-proxy-trust`](/admin/cli#set-proxy-trust) command to fix it.
+
+See below for example reverse proxy configurations:
 
 ### Cloudflare Tunnel
 
 Cloudflare already forwards the necessary headers.
 
+**DO NOT** select the **Cloudflare** option when using a tunnel, as it's `cloudflared` that connects to the wiki. Select the option based on where `cloudflared` is running instead, e.g. **Proxy on the Same Server**, or **Docker, Kubernetes or a Load Balancer** if it's running in a container.
+
 ### NGINX
 
 Here's an example configuration with the necessary headers set:
 
-```nginx linesHighlight="23-25,28,31-33"
+```nginx linesHighlight="1-4,28-29,32,35-37"
+map $http_upgrade $connection_upgrade {
+  default upgrade;
+  ''      close;
+}
+
 server {
   listen 80;
   server_name wiki.example.com;
@@ -148,7 +179,6 @@ server {
 
     # Auth callback URL is built from these
     proxy_set_header Host              $host;
-    proxy_set_header X-Forwarded-Host  $host;
     proxy_set_header X-Forwarded-Proto $scheme;
 
     # Client address, for rate limiting, the audit log and metrics access
@@ -161,4 +191,7 @@ server {
   }
 }
 ```
+
+> [!IMPORTANT] Using Cloudflare in front of NGINX?
+> Replace `$remote_addr` with `$proxy_add_x_forwarded_for` on the `X-Forwarded-For` line. Otherwise, the wiki sees the address of Cloudflare instead of the visitor's.
 
