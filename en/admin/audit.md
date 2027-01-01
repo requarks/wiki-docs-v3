@@ -2,7 +2,7 @@
 title: Audit Log
 description: A log of all events by users across the wiki for auditing purposes
 published: true
-date: '2026-09-06T08:21:11.810Z'
+date: '2027-01-01T20:37:00.733Z'
 tags:
   - admin
 editor: markdown
@@ -23,7 +23,7 @@ Click the <kbd>:la:search-plus: Details</kbd> button next to the desired row to 
 > - User authentication values *(e.g. passwords, keys, etc.)*
 
 > [!IMPORTANT]
-> If your wiki installation is behind a reverse-proxy, ensure the "**Trust X-Forwarded-\* Proxy Headers**" option under the **Admin :la:arrow-right: Security** page is turned on. Otherwise the recorded IP address will be the internal proxy IP instead of the client IP.
+> If your wiki installation is behind a reverse-proxy, ensure the option matching your setup is selected under **Admin :la:arrow-right: Security :la:arrow-right: Reverse Proxy**. Otherwise the recorded IP address will be the proxy IP instead of the client IP. See [Reverse Proxy](/setup/requirements#reverse-proxy) for more details.
 
 ## Filters
 
