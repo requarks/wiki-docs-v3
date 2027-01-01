@@ -1,8 +1,8 @@
 ---
-title: Analytics
+title: Analytics Modules
 description: Write your own custom analytics module
 published: true
-date: '2027-01-01T20:22:55.836Z'
+date: '2027-01-01T20:28:14.341Z'
 tags:
   - dev
 editor: markdown
