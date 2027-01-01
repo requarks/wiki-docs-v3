@@ -2,7 +2,7 @@
 title: Authentication
 description: Configure the authentication settings of your wiki
 published: true
-date: '2026-11-16T08:24:59.568Z'
+date: '2027-01-01T20:37:00.530Z'
 tags:
   - admin
   - auth
@@ -32,8 +32,8 @@ However, it's possible add 3rd-party authentication providers in order to login 
 
 If you're using a reverse proxy (like nginx, Cloudflare Tunnels, etc.), you need to perform this extra configuration so that the callback URL is using the correct values.
 
-- Ensure **Trust X-Forwarded-\* Proxy Headers** is enabled under **Administration Area** :la:arrow-right: **Security**. Failure to do so will result in the redirect URL being incorrectly set to the "http" protocol and potentially an internal hostname.
+- Ensure the option matching your setup is selected under **Administration Area** :la:arrow-right: **Security** :la:arrow-right: **Reverse Proxy**. Failure to do so will result in the callback URL being incorrectly set to the "http" protocol.
 - If you have multiple sites, you need to allow the hostnames for all your sites in the authentication provider.
-- In your reverse proxy configuration, ensure the hostname and protocol X-Fowarded-* headers are properly set.
+- In your reverse proxy configuration, ensure the `X-Forwarded-Proto` header is set and that the original `Host` header is passed on. Otherwise the callback URL could contain an internal hostname.
 
 Refer to the requirements [Reverse Proxy](/setup/requirements#reverse-proxy) section for more details and examples.
