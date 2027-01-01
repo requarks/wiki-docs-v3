@@ -2,7 +2,7 @@
 title: Webhooks
 description: Manage webhooks to external services
 published: true
-date: '2027-01-01T20:52:49.908Z'
+date: '2027-01-01T20:57:40.046Z'
 tags: []
 editor: markdown
 dateCreated: '2026-08-17T07:16:25.873Z'
@@ -28,7 +28,7 @@ To create a new webhook, click the **New Webhook** button in the top-right corne
 | Events | Select one or more events that should trigger this webhook. Refer to the [Events](#events) section below for details. |
 | URL | The remote endpoint URL to call when this webhook is triggered |
 | Include Metadata | Should the payload include metadata such as title, description, author, etc. Refer to [Event Data](#event-data) for details. |
-| Include Content | Should the payload include content. Only comment and edit suggestion events have content. Make sure that your remote endpoint can accept large payloads! |
+| Include Content | Should the payload include content (e.g. the full page source). Refer to [Event Data](#event-data) for details. Make sure that your remote endpoint can accept large payloads! |
 | Accept untrusted SSL certificates | It is recommended that you leave this off for proper security. |
 | Authentication Header | *(optional)* The value of the `Authorization` header to send along the request. |
 {.table-leading-col}
@@ -119,8 +119,8 @@ The `data` object contains the following properties. `metadata` is only sent whe
 
 | Event | Properties | Metadata | Content |
 | :-- | :-- | :-- | :-- |
-| `page:create` | `id`, `path`, `locale`, `siteId`, `authorId` | `title`, `description`, `editor` | |
-| `page:edit` | `id`, `path`, `locale`, `siteId`, `authorId` | `title`, `description` | |
+| `page:create` | `id`, `path`, `locale`, `siteId`, `authorId` | `title`, `description`, `editor` | The page source |
+| `page:edit` | `id`, `path`, `locale`, `siteId`, `authorId` | `title`, `description` | The page source, even if only other properties were changed |
 | `page:rename` | `id`, `path`, `previousPath`, `locale`, `siteId`, `authorId` | | |
 | `page:delete` | `id`, `path`, `locale`, `siteId`, `authorId` | | |
 | `folder:create` | `id`, `siteId`, `locale`, `path` | `title` | |
@@ -141,6 +141,9 @@ The `data` object contains the following properties. `metadata` is only sent whe
 | `user:login` | `userId`, `strategyId`, `ip` | `name`, `email` | |
 | `user:logout` | `userId`, `ip` | `name`, `email` | |
 {.table-leading-col}
+
+> [!WARNING]
+> Page events are sent for every page, including unpublished and password-protected ones. Only enable **Include Content** for endpoints you trust with the source of all your pages.
 
 Some properties need more explanation:
 
