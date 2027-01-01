@@ -2,7 +2,7 @@
 title: Security
 description: Configure security settings
 published: true
-date: '2027-01-01T21:03:17.862Z'
+date: '2027-01-01T21:03:26.962Z'
 tags:
   - admin
 editor: markdown
@@ -43,8 +43,8 @@ Choose which websites can display your wiki inside a frame. Keeping this narrow 
 
 | Option | Description |
 | :-- | :-- |
-| Nobody | The wiki can't be displayed inside a frame. |
-| This wiki only | Only the wiki itself can display its pages inside a frame. This is the default. |
+| Nobody | The wiki can't be displayed inside a frame. This is the default. |
+| This wiki only | Only the wiki itself can display its pages inside a frame. |
 | This wiki and these origins | The wiki itself and the websites you enter under **Allowed Origins**. |
 {.table-leading-col}
 
