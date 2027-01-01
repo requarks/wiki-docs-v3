@@ -2,7 +2,7 @@
 title: CLI
 description: Command-line maintenance and recovery tool
 published: true
-date: '2027-01-01T20:35:22.872Z'
+date: '2027-01-01T20:35:42.738Z'
 tags:
   - admin
 editor: markdown
@@ -310,7 +310,7 @@ The new key must be given to every instance **before** you run the command:
 2. Save it on the first line of a text file. If you already have a key file, add the new key **above** the current one and keep both.
 3. Make this file available to every instance and set the `DATA_ROOMS_KEY_FILE` environment variable to its path.
     > [!TIP] Kubernetes
-    > With the Helm chart, save the file in a Secret and set its name in `dataRooms.existingSecret` instead.
+    > With the Helm chart, save the file in a Secret, under an entry named `keys`, and set the name of the Secret in `dataRooms.existingSecret` instead.
 4. Restart every instance.
 5. Run the command:
     ```sh
