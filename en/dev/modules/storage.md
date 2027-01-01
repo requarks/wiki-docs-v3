@@ -2,7 +2,7 @@
 title: Storage Modules
 description: Write your own custom storage module
 published: true
-date: '2027-01-01T20:22:56.450Z'
+date: '2027-01-01T20:32:29.200Z'
 tags:
   - dev
 editor: markdown
@@ -32,8 +32,8 @@ A storage module is made of a YAML file that describes the settings, and a TypeS
 7. Go to **Administration** :la:arrow-right: **[Storage](/admin/storage)**, select your module, fill in its settings and enable it.
 ::
 
-> [!CAUTION]
-> A directory without a valid `definition.yml` file makes **all** storage modules unavailable, not just yours. Always test your module before installing it on a live wiki.
+> [!NOTE]
+> If your module doesn't show up in the administration area, look for a warning in the server logs. A module with a missing or invalid `definition.yml` file is skipped. Its saved settings are kept and used again once the file is fixed.
 
 # Base Templates
 
@@ -446,5 +446,5 @@ Copy the directory of your module to `backend/modules/storage`, inside the direc
 > If you're running multiple replicas, the module must be installed on **all** of them.
 
 > [!WARNING]
-> Before removing your module, make sure that no asset is stored **only** on it. These files would no longer be available.
+> Before removing your module, make sure that no asset is stored **only** on it. These files would no longer be available. The settings of the module are also deleted, on all sites, the next time the wiki starts.
 
