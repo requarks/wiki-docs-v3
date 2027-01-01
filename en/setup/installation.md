@@ -2,7 +2,7 @@
 title: Installation
 description: How to install Wiki.js
 published: true
-date: '2026-12-31T23:10:12.939Z'
+date: '2027-01-01T20:37:00.999Z'
 tags:
   - setup
 editor: markdown
@@ -199,7 +199,7 @@ externalDatabase:
 
 The chart supports both the [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/) (via `httpRoute.enabled`) and [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) (via `ingress.enabled`).
 
-In both cases, turn on **Administration Area :la:arrow-right: Security :la:arrow-right: Trust Proxy**, so the wiki records the visitor's address rather than the proxy's.
+In both cases, go to **Administration Area :la:arrow-right: Security :la:arrow-right: Reverse Proxy** and select **Docker, Kubernetes or a Load Balancer**, so the wiki records the visitor's address rather than the proxy's. If there is another proxy or CDN in front of your gateway / ingress, see [Reverse Proxy](/setup/requirements#reverse-proxy) for the option to select.
 
 > [!NOTE] Reference
 > Refer to the [values.yaml](https://github.com/requarks/wiki/blob/scarlett/dev/chart/values.yaml) file for all supported values and the chart [README](https://github.com/requarks/wiki/tree/scarlett/dev/chart#readme) for documentation.
