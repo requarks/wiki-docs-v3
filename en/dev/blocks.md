@@ -2,7 +2,7 @@
 title: Custom Blocks
 description: Create your own content blocks
 published: true
-date: '2026-12-23T08:04:43.064Z'
+date: '2027-01-01T20:06:48.720Z'
 tags:
   - dev
 editor: markdown
@@ -134,6 +134,19 @@ import { fetchIcon, iconImageUrl } from '../shared/icons.js'
 import { DarkMode } from '../shared/theme.js'
 
 /**
+ * Reads a boolean prop the way the editor writes it.
+ *
+ * A switch turned off is written in the page as `showBorder="false"`, and Lit's own Boolean type reads
+ * any string at all as true, that one included. Needed by every boolean prop that defaults to true.
+ */
+const boolean = {
+  converter: {
+    fromAttribute: (value) => value !== null && value !== 'false',
+    toAttribute: (value) => (value ? 'true' : null)
+  }
+}
+
+/**
  * Block Example
  */
 export class BlockExampleElement extends LitElement {
@@ -224,8 +237,9 @@ export class BlockExampleElement extends LitElement {
      * sanitiser's allow list for this tag. **A prop that is not declared here is stripped out of the
      * page when it is saved**, so every attribute an author may set has to be in this list.
      *
-     * Five types: `string`, `number`, `boolean`, `select`, and `icon` (a string holding an Iconify
-     * reference, offered with the app's icon picker).
+     * Eight types: `string`, `number`, `boolean`, `select`, `icon` (a string holding an Iconify
+     * reference, offered with the app's icon picker), and `file`, `page` and `folder` (the address of
+     * a file, or the path of a page or folder, offered with the File Manager).
      *
      * `default` is worth stating even where it repeats the constructor: it is what the editor treats
      * as "unset", so a field put back to its default writes nothing into the page.
@@ -268,6 +282,39 @@ export class BlockExampleElement extends LitElement {
         hint: 'Drawn to the left of the title.',
         default: ''
       }
+      // -> A few more, to copy from. Each one you keep also needs an entry in `properties` below.
+      // {
+      //   name: 'src',
+      //   type: 'file',
+      //   label: 'Document',
+      //   // -> What can be picked in the File Manager. Any file when left out.
+      //   accept: 'application/pdf',
+      //   // -> The block cannot be inserted until this is filled in
+      //   required: true
+      // },
+      // {
+      //   name: 'server',
+      //   type: 'string',
+      //   label: 'Server',
+      //   // -> An address that is not one of the wiki's files: has its scheme checked on save
+      //   url: true,
+      //   default: 'https://example.com'
+      // },
+      // {
+      //   name: 'path',
+      //   type: 'page',
+      //   label: 'Page',
+      //   // -> The prop that receives the locale of the page that was picked
+      //   localeProp: 'locale',
+      //   default: ''
+      // },
+      // {
+      //   name: 'locale',
+      //   type: 'string',
+      //   label: 'Locale',
+      //   hint: "This page's own locale when empty.",
+      //   default: ''
+      // }
     ]
   }
 
@@ -377,7 +424,7 @@ export class BlockExampleElement extends LitElement {
       /** @type {number} */
       count: { type: Number },
       /** @type {boolean} */
-      showBorder: { type: Boolean },
+      showBorder: { type: Boolean, ...boolean },
       /** @type {string} */
       tone: { type: String },
       /** @type {string} */
@@ -515,6 +562,107 @@ window.customElements.define('block-example', BlockExampleElement)
 
 ```
 ::
+
+::block-tab{label="Inline Example" header="2"}
+```js title=component.js
+/**
+ * An inline block sits in a line of text, and is written with its value between brackets:
+ *
+ *   Markdown:  This feature is :block-example[New]{color="positive"} in this release.
+ *   AsciiDoc:  This feature is block-example:[New, color="positive"] in this release.
+ */
+
+import { css, html, LitElement } from 'lit'
+
+import { DarkMode } from '../shared/theme.js'
+import { toneColor } from '../shared/tones.js'
+
+export class BlockExampleElement extends LitElement {
+  static definition = {
+    block: 'example',
+    version: '1.0.0',
+    name: 'Example',
+    description: 'A minimal inline block.',
+    icon: 'plugin',
+
+    /** Sits in a line of text, rather than on a line of its own. */
+    inline: true,
+
+    /** The value an editor starts it with, between the brackets. */
+    template: 'New',
+
+    props: [
+      {
+        name: 'color',
+        type: 'select',
+        label: 'Color',
+        hint: "Taken from the site's theme.",
+        options: [
+          { label: 'Primary', value: 'primary' },
+          { label: 'Positive', value: 'positive' },
+          { label: 'Negative', value: 'negative' }
+        ],
+        default: 'primary'
+      }
+    ]
+  }
+
+  static get styles() {
+    return css`
+      /* -> Stays in the line of text, unlike a regular block */
+      :host {
+        display: inline;
+      }
+
+      .label {
+        padding: 0 0.4em;
+        border-radius: 4px;
+        background-color: color-mix(in srgb, var(--tone) 15%, transparent);
+        color: color-mix(in srgb, var(--tone) 85%, black);
+      }
+      :host([dark]) .label {
+        color: color-mix(in srgb, var(--tone) 70%, white);
+      }
+    `
+  }
+
+  static get properties() {
+    return {
+      color: { type: String },
+
+      // Internal state
+      _value: { state: true }
+    }
+  }
+
+  constructor() {
+    super()
+    this.color = 'primary'
+    this._value = ''
+    // -> Puts `dark` on this element for the styles above to key off
+    this._darkMode = new DarkMode(this)
+  }
+
+  /**
+   * The value between the brackets is the element's own text, not a prop. It is what readers see
+   * before the block has loaded, or when it is switched off. Read before the first render, so that
+   * the block is never drawn empty.
+   */
+  willUpdate() {
+    if (!this.hasUpdated) {
+      this._value = (this.textContent ?? '').trim()
+    }
+  }
+
+  render() {
+    // -> No <slot>: the value is drawn from the state above
+    return html`<span class="label" style="--tone: ${toneColor(this.color)}">${this._value}</span>`
+  }
+}
+
+window.customElements.define('block-example', BlockExampleElement)
+```
+::
 :::
 
 # Reference
@@ -543,11 +691,11 @@ A static `definition` object describes the configuration of the block.
 | icon | Icon key matching one of the bundled `ultraviolet-*` icons. Use `plugin` by default. | `plugin` |
 | inline | Whether the block is displayed inline (`true`) or as a block (`false` or omit). | `true` |
 | container | Whether the block's body is always page content, edited in place in the Visual editor, even when it is empty or a single code block. | `true` | 
-| template | Sample content that gets inserted between the opening and closing tags of your block. **Omit if not needed.** | `Your content here.` |
+| template | Sample content that gets inserted between the opening and closing tags of your block. For an inline block, the starting value between the brackets. **Omit if not needed.** | `Your content here.` |
 | asciidocTemplate | Sample content but in AsciiDoc syntax. **Omit if the same as template or not needed.** |  |
 | contentEditor | The editor to use to edit the content of the block. **Omit unless your block has nested code that needs an editor.** |  |
 | contentBody | Whether the body is folded (`canvas`) or displayed (`text`) when used in conjunction with contentEditor. **Omit unless you need to override the default behavior.** |  |
-| csp | Object of fetch directives, up to 20 sources per directive. **Omit unless your block needs to add directives to the Content-Security-Policy of the site.** |  |
+| csp | The external hosts your block loads from, by fetch directive. **Omit unless your block loads something from another host. [See reference below](#external-hosts).** | `{ 'img-src': ['https://images.example.com'] }` |
 | props | An array of properties the user can configure when inserting your block. **[See reference below](#props).** | `[]` |
 {.table-leading-col}
 
@@ -564,9 +712,30 @@ The `props` attribute describes what the user can change. Only properties define
 | options | **For select properties only**, an array of strings or objects the user can choose from. | `['abc', 'def', 'ghi']`<br>or<br>`[{ label: 'Option A', value: 'abc'}, {label: 'Option B', value: 'def'}]` |
 | url | **For string properties only**, ensures the value is an address or path. Implied when using type `file`. | `true` |
 | accept | **For file properties only**, a comma-separated list of accepted MIME types (e.g. `application/pdf`), whole kinds (e.g. `image/*`) or extensions (e.g. `.zip`) from the File Manager. | `application/pdf` |
+| localeProp | **For page and folder properties only**, the name of another property of your block that receives the locale of the page or folder picked in the File Manager. It is left empty when the locale is the same as the page being edited. | `locale` |
 | required | Whether the field is required | `true` |
+| internal | Whether to hide the property from the form while still allowing it in the page. For attributes set by the wiki rather than by the user. **Omit if not needed.** | `true` |
 | default | The default value. This should always be set, even if empty, false or 0. | `abc` |
 {.table-leading-col}
+
+### External hosts
+
+A site can enforce a Content-Security-Policy, which blocks anything loaded from a host it doesn't know about. List the hosts your block loads from in `csp`, and they are added to the policy of every site where the block is enabled:
+
+```js
+csp: {
+  'img-src': ['https://images.example.com'],
+  'connect-src': ['https://api.example.com', 'wss://api.example.com'],
+  'frame-src': ['{{origin:server}}']
+}
+```
+
+- Each key is a fetch directive, e.g. `script-src`, `img-src`, `connect-src` or `frame-src`. `default-src` is not accepted.
+- Each source is either an `https://` or `wss://` host, or `{{origin:prop}}`, which is replaced with the origin of the URL in that property, as configured by the site administrator or its default value.
+- Each directive can have up to 20 sources.
+
+> [!WARNING]
+> Anything else, such as `'unsafe-eval'`, `data:` or `*`, is silently ignored.
 
 ## Properties
 
@@ -574,11 +743,50 @@ The static `properties()` method holds the internal state of the block. It **MUS
 
 Refer to the [Lit Reactive Properties Documentation](https://lit.dev/docs/components/properties/) on how to define properties and the internal state.
 
+> [!IMPORTANT] Boolean properties
+> A boolean property that is `true` by default is written as `myProperty="false"` in the page when the user turns it off. The standard Lit `Boolean` type reads **any** value as true, including `"false"`, so the property could never be turned off.
+
+Use a converter for your boolean properties:
+
+```js
+const boolean = {
+  converter: {
+    fromAttribute: (value) => value !== null && value !== 'false',
+    toAttribute: (value) => (value ? 'true' : null)
+  }
+}
+
+export class BlockExampleElement extends LitElement {
+  static get properties() {
+    return {
+      showBorder: { type: Boolean, ...boolean }
+    }
+  }
+  // ...
+}
+```
+
 ## Styles
 
 CSS is embedded using the static `styles()` method. Styles are scoped to the block element, so there's no possible conflict with the page or other blocks.
 
 Refer to the [Lit Styles Documentation](https://lit.dev/docs/components/styles/) for more details.
+
+To support dark mode, create a `DarkMode` controller in the constructor of your block. It sets a `dark` attribute on your block whenever the wiki is in dark mode:
+
+```js
+import { DarkMode } from '../shared/theme.js'
+
+export class BlockExampleElement extends LitElement {
+  constructor() {
+    super()
+    this._darkMode = new DarkMode(this)
+  }
+  // ...
+}
+```
+
+You can then use `:host([dark])` in your styles:
 
 ```js
 static get styles() {
@@ -614,6 +822,20 @@ static get styles() {
 }
 ```
 
+The stylesheet of a library can be imported directly. It is loaded as a string, with the fonts and images it references included:
+
+```js
+import { css, LitElement, unsafeCSS } from 'lit'
+import libraryStyles from 'some-library/dist/style.css'
+
+export class BlockExampleElement extends LitElement {
+  static get styles() {
+    return [unsafeCSS(libraryStyles), css`:host { display: block; }`]
+  }
+  // ...
+}
+```
+
 ## Render
 
 The `render()` method is responsible for generating the HTML template.
@@ -624,6 +846,50 @@ Refer to the [Lit Rendering Documentation](https://lit.dev/docs/components/rende
 render() {
   return html`<p>Hello from my template.</p>`;
 }
+```
+
+> [!CAUTION]
+> The value of a property is written by whoever edits the page and must **never** be treated as HTML. Always output it using `${this.title}`, which escapes it.
+> - **DO NOT** pass it to `unsafeHTML`, `unsafeSVG`, `innerHTML` or `insertAdjacentHTML`.
+> - **DO NOT** pass it to a library function that parses strings as HTML, e.g. a tooltip or popup. Pass a text node instead: `document.createTextNode(this.title)`.
+> - **DO NOT** use it directly as the address of a link or frame. Use the `webUrl` [helper](#shared-helpers) to reject `javascript:` addresses.
+
+## Shared Helpers
+
+The `blocks/shared` directory contains helpers that can be imported in your block. They are bundled automatically during packaging.
+
+| Helper | Import from | Description |
+| :-- | :-- | :-- |
+| `DarkMode` | `../shared/theme.js` | Keeps a `dark` attribute on your block. Use `new DarkMode(this, { onChange: (dark) => { ... } })` to run code when the theme changes, or read `isDark` from the controller. |
+| `toneColor(name)` | `../shared/tones.js` | The CSS color from the site theme for `primary`, `positive`, `negative`, `warning`, `info` or `grey`. |
+| `fetchIcon(reference)` | `../shared/icons.js` | Resolves to the SVG of an icon, e.g. `mdi:home`, or an empty string if not available. |
+| `iconImageUrl(reference)` | `../shared/icons.js` | The address of an icon that is an image (`img:...`), or `null` for any other icon. |
+| `resolveFilePath(path)` | `../shared/files.js` | The address of a file from its path in the File Manager, e.g. `photos/summer.jpg` becomes `/_files/photos/summer.jpg`. Full URLs are left as is. |
+| `imageAddressFor(address, pixels)` | `../shared/files.js` | The address of a smaller version of a wiki image, sharp enough for the given size in pixels. |
+| `webUrl(value)` | `../shared/urls.js` | A `URL` object if the value is an `http` or `https` address, or `null` otherwise. |
+{.table-leading-col}
+
+## Wiki Globals
+
+Your block can interact with the wiki using the following global variables:
+
+| Global | Description |
+| :-- | :-- |
+| `API_CLIENT` | HTTP client for the [API](/dev/api), which makes requests as the current user. Paths are relative to `/_api`, without a leading slash. |
+| `WIKI_STATE` | The current state of the wiki: `WIKI_STATE.page`, `WIKI_STATE.site` and `WIKI_STATE.user`. |
+| `WIKI_ROUTER` | The router, to navigate to another page without a full reload, e.g. `WIKI_ROUTER.push('/en/guides')`. |
+{.table-leading-col}
+
+For example, to list pages of the current site:
+
+```js
+const pages = await API_CLIENT.get(`sites/${WIKI_STATE.site.id}/tree/pages`, {
+  searchParams: {
+    locale: WIKI_STATE.page.locale,
+    path: 'guides',
+    limit: 5
+  }
+}).json()
 ```
 
 ## Advanced Capabilities
@@ -702,6 +968,7 @@ export async function createEditor(container, { value, onChange, onApply }) {
 | params | The block's props, as set on the page. |
 | block | The block's definition, as installed. |
 | lang | The fence's language, e.g. `xml`. |
+| editor | The `contentEditor` value the editor was opened for. |
 | locale | The interface language of the author, e.g. `en`. |
 | dark | Whether the wiki is in dark mode. |
 | onChange(text) | Call with the whole new body whenever it changes. |
@@ -729,14 +996,21 @@ Each property corresponds to a `"source": "destination"` pair. The source can be
 
 ```json
 {
-  "data/reference.csv": "reference.csv"
-  "images": "images",
-  "libs/foobar": "foobar",
-  "ics/current": "ics/current"
+  "./data/reference.csv": "reference.csv",
+  "./images": "images",
+  "./ics/current": "ics/current",
+  "pdfjs-dist/cmaps": "cmaps"
 }
 ```
 
-All 4 directories/files will end up inside the package, and be served from `/_blocks/block-example/`.
+- A source starting with `./` is relative to the directory of your block.
+- Any other source is looked up in `node_modules`, to include files from an npm package.
+
+All 4 directories/files will end up inside the package, and be served from `/_blocks/block-example/`. Use `import.meta.url` to get their address from `component.js`:
+
+```js
+new URL('block-example/reference.csv', import.meta.url).href
+```
 
 > [!CAUTION]
 > - **DO NOT** include `component.js` or `worker.js` in the `assets.json` file. They are already bundled automatically during packaging.
