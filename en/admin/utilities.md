@@ -2,7 +2,7 @@
 title: Utilities
 description: Maintenance and miscellaneous tools
 published: true
-date: '2027-01-01T20:48:11.961Z'
+date: '2027-01-01T20:50:26.054Z'
 tags: []
 editor: markdown
 dateCreated: '2026-08-14T06:23:44.054Z'
@@ -261,7 +261,8 @@ Migrate pages, history and media from a DokuWiki data directory.
 | What to import || Pages, History, Media Files|
 | Authors || Choose which account on this wiki becomes the author of each DokuWiki user's pages and files. Users with the same email address as an account are already matched. For anyone you leave as is, you will be the author. |
 | Options | **Overwrite on conflict** | What to do when the destination already has something at the same path, name or ID. *This is a destructive action. Existing content cannot be recovered!*{.text-negative} |
-| ^^ | **Page Format** | DokuWiki pages are converted from DokuWiki syntax. As markdown, they open in the visual editor; kept as HTML, they render the same but are only editable as code. |
+| ^^ | **Page Format** | DokuWiki pages are converted from DokuWiki syntax. As markdown, they can be edited in either editor; kept as HTML, they look the same but are only editable as code. |
+| ^^ | **Editor** | The editor the imported pages open in, either the Visual Editor or the Markdown editor. |
 {.table-leading-col}
 
 > [!TIP]
