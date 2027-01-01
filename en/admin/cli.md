@@ -2,7 +2,7 @@
 title: CLI
 description: Command-line maintenance and recovery tool
 published: true
-date: '2027-01-01T20:35:42.738Z'
+date: '2027-01-01T20:37:01.229Z'
 tags:
   - admin
 editor: markdown
@@ -246,7 +246,7 @@ If none of these settings need resetting, the tool says so and changes nothing.
 
 ## `set-proxy-trust`
 
-Changes which reverse proxies the wiki trusts to tell it the real address of a visitor. This is the same as **Trusted Proxies** under **Admin :la:arrow-right: Security**.
+Changes which reverse proxies the wiki trusts to tell it the real address of a visitor. This is the same setting as **Admin :la:arrow-right: Security :la:arrow-right: Reverse Proxy**.
 
 Use it when nobody can sign in because this setting is wrong. If the wiki doesn't trust the proxy in front of it, all visitors appear to come from the same address and share a single limit on sign-in attempts. Once that limit is reached, everyone is blocked.
 
@@ -281,7 +281,7 @@ Running instances use the new setting straight away, with no restart. Anyone blo
 > Only use `--hops` if the wiki can't be reached without going through your proxies. Otherwise, a visitor connecting to it directly can pretend to come from any address. Use `--addresses` if you're not sure.
 
 > [!NOTE]
-> This command replaces the whole setting. If the wiki was set to trust Cloudflare, that is turned off. Select it again under **Admin :la:arrow-right: Security** once you're able to sign in.
+> This command replaces the whole setting. If the wiki was set to trust Cloudflare, that is turned off. Select it again under **Admin :la:arrow-right: Security :la:arrow-right: Reverse Proxy** once you're able to sign in.
 
 ## `flush-caches`
 
