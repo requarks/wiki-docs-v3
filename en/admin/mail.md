@@ -2,7 +2,7 @@
 title: Mail Configuration
 description: Configure the mail server to send emails from Wiki.js
 published: true
-date: '2027-01-01T21:00:06.093Z'
+date: '2027-01-01T21:00:33.831Z'
 tags:
   - admin
 editor: markdown
@@ -80,8 +80,8 @@ Wiki.js signs in as an application, using an app registration in Microsoft Entra
 1. Go to **Enterprise applications** in the sidebar, open the app and copy its **Object ID**. *This is not the same Object ID as the one shown under App registrations!*
 1. Using [Exchange Online PowerShell](https://learn.microsoft.com/en-us/powershell/exchange/connect-to-exchange-online-powershell), register the app, give it access to the mailbox and allow the mailbox to send using SMTP:
     ```powershell title="PowerShell"
-    New-ServicePrincipal -AppId <CLIENT_ID> -ObjectId <OBJECT_ID>
-    Add-MailboxPermission -Identity "wiki@example.com" -User <OBJECT_ID> -AccessRights FullAccess
+    $app = New-ServicePrincipal -AppId <CLIENT_ID> -ObjectId <OBJECT_ID>
+    Add-MailboxPermission -Identity "wiki@example.com" -User $app.Identity -AccessRights FullAccess
     Set-CASMailbox -Identity "wiki@example.com" -SmtpClientAuthenticationDisabled $false
     ```
 1. In Wiki.js, select **Microsoft 365 (OAuth2)** for the **Authentication**, enter the values you copied and click **Apply**.
@@ -99,6 +99,7 @@ The host must be `smtp.office365.com` on port `587`, with **Implicit TLS** off a
 
 > [!IMPORTANT]
 > - Client secrets expire. Create a new one and enter it in Wiki.js before that happens, otherwise emails will stop being sent.
+> - Microsoft blocks sending using SMTP when **security defaults** are enabled in your organization.
 > - If the **Sender Email** is not the address of the mailbox, the app also needs the permission to send as that address, using the `Add-RecipientPermission` command.
 
 Refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/exchange/client-developer/legacy-protocols/how-to-authenticate-an-imap-pop-smtp-application-by-using-oauth#use-client-credentials-grant-flow-to-authenticate-smtp-imap-and-pop-connections) for more details.
