@@ -2,7 +2,7 @@
 title: CLI
 description: Command-line maintenance and recovery tool
 published: true
-date: '2026-11-15T08:45:35.612Z'
+date: '2027-01-01T20:35:22.872Z'
 tags:
   - admin
 editor: markdown
@@ -79,8 +79,10 @@ node --no-experimental-webstorage backend/cli.ts reset-password
 | [`list-admins`](#list-admins) | List the accounts that are administrators |
 | [`grant-admin`](#grant-admin) | Make an account an administrator |
 | [`enable-user`](#enable-user) | Re-enable a disabled account and turn its password sign-in back on |
-| [`reset-security`](#reset-security) | Turn off the Content Security Policy and reset CORS |
+| [`reset-security`](#reset-security) | Turn off the security settings that can stop the interface from loading |
+| [`set-proxy-trust`](#set-proxy-trust) | Change which reverse proxies are trusted |
 | [`flush-caches`](#flush-caches) | Tell every running instance to drop its caches |
+| [`rotate-data-rooms-key`](#rotate-data-rooms-key) | Encrypt data rooms with a new key |
 | [`info`](#info) | Show versions, database, instances, sites and scheduler health |
 
 Every command that changes something shows what it is about to do, and asks before doing it.
@@ -222,7 +224,7 @@ It doesn't change the password. If the account has no password, or nobody knows 
 
 ## `reset-security`
 
-Turns off the Content Security Policy (CSP) and sets cross-origin resource sharing (CORS) back to its default. Use it when a CSP set under **Admin :la:arrow-right: Security** is stopping the wiki's interface from loading, so it can't be undone from the admin area.
+Turns off the settings that can stop the wiki's interface from loading. Use it when a change made under **Admin :la:arrow-right: Security** locked you out, so it can't be undone from the admin area.
 
 ```sh
 backend/cli.ts reset-security
@@ -230,14 +232,56 @@ backend/cli.ts reset-security
 
 This command takes no options of its own.
 
-- **CSP enforcement is turned off.** The directives you wrote are kept, so you can correct them and turn enforcement back on from the admin area.
-- **CORS is set back to its default** (off).
+- **The Content Security Policy (CSP) is turned off.** The directives you wrote are kept, so you can correct them and turn enforcement back on from the admin area.
+- **Cross-origin resource sharing (CORS) is set back to its default** (off).
+- **Unknown hostnames are answered again**, by turning off the **Refuse Unknown Hostnames** option. That option can block the whole wiki when it's behind a reverse proxy that doesn't pass on the original hostname.
 - **HSTS is left alone.** Browsers that have seen an HSTS header remember it for its full duration, regardless of what the server sends afterwards, so turning it off would not help.
 
-> [!IMPORTANT]
-> **Restart every Wiki.js instance afterwards.** The server reads these settings when it starts, so the change takes effect only after a restart.
+The CSP and hostname changes apply from the next page load.
 
-If neither setting needs resetting, the tool says so and changes nothing.
+> [!IMPORTANT]
+> **If the CORS setting was changed, restart every Wiki.js instance afterwards.** The server only reads it when it starts. The tool tells you when a restart is needed.
+
+If none of these settings need resetting, the tool says so and changes nothing.
+
+## `set-proxy-trust`
+
+Changes which reverse proxies the wiki trusts to tell it the real address of a visitor. This is the same as **Trusted Proxies** under **Admin :la:arrow-right: Security**.
+
+Use it when nobody can sign in because this setting is wrong. If the wiki doesn't trust the proxy in front of it, all visitors appear to come from the same address and share a single limit on sign-in attempts. Once that limit is reached, everyone is blocked.
+
+```sh
+backend/cli.ts set-proxy-trust
+backend/cli.ts set-proxy-trust --addresses 10.0.0.5,10.0.1.0/24
+backend/cli.ts set-proxy-trust --hops 1
+```
+
+| Option | Description |
+| --- | --- |
+| `-a`, `--addresses <list>` | Trust the proxies at these IP addresses or subnets, separated by commas. |
+| `-n`, `--hops <number>` | Trust this many proxies in front of the wiki, from 1 to 10, regardless of their addresses. |
+| `--none` | Trust no proxy. Use it when there is nothing in front of the wiki. |
+
+Use only one of these options. If you leave them all out, the tool asks.
+
+```plaintext title="Example Output"
+Trusted proxies
+  Now: none
+  New: the proxies at 10.0.0.5, 10.0.1.0/24
+
+Database: wiki on db:5432 (schema wiki)
+? Change the trusted proxies? [y/N] y
+
+✔ Saved. The running instances use it from the next request.
+```
+
+Running instances use the new setting straight away, with no restart. Anyone blocked by the limit on sign-in attempts can try again immediately.
+
+> [!WARNING]
+> Only use `--hops` if the wiki can't be reached without going through your proxies. Otherwise, a visitor connecting to it directly can pretend to come from any address. Use `--addresses` if you're not sure.
+
+> [!NOTE]
+> This command replaces the whole setting. If the wiki was set to trust Cloudflare, that is turned off. Select it again under **Admin :la:arrow-right: Security** once you're able to sign in.
 
 ## `flush-caches`
 
@@ -248,6 +292,54 @@ backend/cli.ts flush-caches
 ```
 
 This command takes no options of its own. If no instance is connected to the database, the tool says so and does nothing.
+
+## `rotate-data-rooms-key`
+
+Changes the key that protects data rooms. Use it to:
+
+- move from the key generated by the wiki, which is stored in the database, to a key that you keep outside of it, or
+- replace a key you supplied earlier with a new one.
+
+The new key must be given to every instance **before** you run the command:
+
+::block-steps
+1. Generate a new key:
+    ```sh
+    openssl rand -base64 32
+    ```
+2. Save it on the first line of a text file. If you already have a key file, add the new key **above** the current one and keep both.
+3. Make this file available to every instance and set the `DATA_ROOMS_KEY_FILE` environment variable to its path.
+    > [!TIP] Kubernetes
+    > With the Helm chart, save the file in a Secret and set its name in `dataRooms.existingSecret` instead.
+4. Restart every instance.
+5. Run the command:
+    ```sh
+    backend/cli.ts rotate-data-rooms-key
+    ```
+6. Back up the key file, separately from the database.
+::
+
+```plaintext title="Example Output"
+Data rooms key
+  In use:   dd25424373337b20 (generated by the wiki, stored in the database)
+  Supplied: 9810777bf6cd5d4d
+
+! 1 instance(s) are running. Each must have been restarted with the new key, or it will not be able to open data rooms.
+
+Database: wiki on db:5432 (schema wiki)
+? Move every data room to the supplied key? [y/N] y
+✔ Moved 3 data room(s) to the key 9810777bf6cd5d4d.
+  The key stored in the database has been deleted.
+  Back the supplied key up apart from the database: without it no data room can be read.
+```
+
+The tool only displays a short ID for each key, never the key itself. People using a data room are not interrupted.
+
+This command takes no options of its own. If it gets interrupted, run it again to move the remaining data rooms. If they all use the new key already, the tool says so and changes nothing. Once it's done, you can remove the old key from the file.
+
+> [!CAUTION]
+> - **If you lose the key file, your data rooms can't be opened by anyone.** There is no way to recover them.
+> - Backups made before the change still need the old key. Keep it for as long as you keep these backups.
 
 ## `info`
 
@@ -312,7 +404,7 @@ Every command accepts these:
 
 Every command can run without a terminal, for automation or a `docker exec` without `-it`:
 
-- Pass every value the command would otherwise ask for as an option, such as `--email` or `--hostname`. If one is missing, the command stops and names the option to add.
+- Pass every value the command would otherwise ask for as an option, such as `--email`, `--hostname` or `--addresses`. If one is missing, the command stops and names the option to add.
 - Pass `--yes` to confirm. Without it, a command that changes something stops before changing anything.
 - With `--yes`, every question that has a default takes it. For example, `reset-password` revokes personal access tokens unless you also pass `--keep-tokens`.
 
@@ -326,7 +418,7 @@ docker exec wiki backend/cli.ts set-hostname --site '*' --hostname wiki.example.
 | --- | --- |
 | `0` | Success, including "nothing needed changing" and help you asked for with `--help`. |
 | `1` | The command failed or was cancelled; nothing after the point of failure was changed. |
-| `2` | The command was used incorrectly: an unknown command or option, a missing value with no terminal to ask for it, `--yes` missing with no terminal, or no command at all. |
+| `2` | The command was used incorrectly: an unknown command or option, options that can't be used together, a missing value with no terminal to ask for it, `--yes` missing with no terminal, or no command at all. |
 
 # Audit Log
 
@@ -367,11 +459,17 @@ The tool has no terminal to ask you on, usually because `docker exec` or `kubect
 **"Nothing was changed: pass --yes to confirm without a terminal."**
 Same cause: add `-it` to run it interactively, or pass `--yes`.
 
+**Nobody can sign in, because of too many attempts.**
+If this happens to everyone at once and your wiki is behind a reverse proxy, the wiki probably doesn't trust that proxy. Run [`set-proxy-trust`](#set-proxy-trust) to fix it, which also lifts the block.
+
+**"DATA_ROOMS_KEY_FILE is not set, so there is no key to move to."**
+The environment variable must be set where the tool runs, not only where the server runs. With Docker or Kubernetes, set it on the container itself. On a host, set it in your shell before running the command.
+
 **"Could not email … "**
 The reset went through, but the notice to the account holder couldn't be sent. The message gives the mail server's reason. Check the settings under **Administration Area :la:arrow-right: Mail**.
 
 **A change didn't reach the running wiki.**
-Run `info` and look at **Running instances**. If your server isn't listed, the tool and the server are using different databases: compare the **Database** line with the server's configuration. Remember that `reset-security` only takes effect after a restart.
+Run `info` and look at **Running instances**. If your server isn't listed, the tool and the server are using different databases: compare the **Database** line with the server's configuration. Remember that a CORS change made by `reset-security` only takes effect after a restart.
 
 **For anything else**, run the command again with `--verbose` to see the server's own log lines, and include the output of `info` when asking for help.
 
