@@ -2,7 +2,7 @@
 title: Authentication Modules
 description: Write your own custom authentication module
 published: true
-date: '2027-01-01T20:22:25.890Z'
+date: '2027-01-01T20:22:56.223Z'
 tags:
   - dev
 editor: markdown
@@ -261,7 +261,7 @@ Each entry under `props` is a field in the administration area. The key must be 
 | hint | A short helper text. | `As shown in the Acme dashboard.` |
 | default | The default value. | `abc` |
 | sensitive | Set to `true` for passwords and secret keys, to hide the value. | `true` |
-| enum | A list of values to choose from. Use `value\|Label` to display a different text than the value. **Omit if not needed.** | `['eu\|Europe', 'us\|United States']` |
+| enum | A list of values to choose from. **Omit if not needed.** | `['eu', 'us']` |
 | enumDisplay | How to display the `enum` values: `select` (default) or `buttons`. | `buttons` |
 | multiline | Set to `true` to display a large text box, e.g. for a certificate. | `true` |
 | min | **For number fields only**, the lowest accepted value. | `1` |
@@ -269,6 +269,14 @@ Each entry under `props` is a field in the administration area. The key must be 
 | icon | Icon key matching one of the bundled `ultraviolet-*` icons. | `key` |
 | order | The position of the field in the form, from lowest to highest. | `1` |
 {.table-leading-col}
+
+To display a different text than the value in an `enum`, add a label after a `|` character:
+
+```yaml
+enum:
+  - eu|Europe
+  - us|United States
+```
 
 The values are available in your class as `this.conf`, e.g. `this.conf.clientId`.
 
