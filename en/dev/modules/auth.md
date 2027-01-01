@@ -2,7 +2,7 @@
 title: Authentication Modules
 description: Write your own custom authentication module
 published: true
-date: '2027-01-01T20:22:56.223Z'
+date: '2027-01-01T20:32:28.780Z'
 tags:
   - dev
 editor: markdown
@@ -243,12 +243,12 @@ The `definition.yml` file describes your module and its settings.
 | useForm | Whether the user enters a username and password in the wiki (`true`) or is redirected to the service (`false`). | `false` |
 | usernameType | **For form modules only**, what the user must enter: `email` or `username`. | `username` |
 | postCallback | Set to `true` if the service sends the user back using a form POST instead of a link. Requires HTTPS. **Omit if not needed.** | `true` |
-| props | The settings an administrator can change. Use `{}` if there are none. **[See reference below](#props).** |  |
+| props | The settings an administrator can change. **[See reference below](#props).** |  |
 | refs | The values an administrator needs to copy to the service. **[See reference below](#refs).** |  |
 {.table-leading-col}
 
-> [!CAUTION]
-> A missing or invalid `definition.yml` file, or one without `props`, can prevent **other** authentication modules from loading. Always test your module before installing it on a live wiki.
+> [!NOTE]
+> If your module doesn't show up in the administration area, make sure `isAvailable` is set to `true` and look for a warning in the server logs. A module with a missing or invalid `definition.yml` file is skipped.
 
 ### Props
 
