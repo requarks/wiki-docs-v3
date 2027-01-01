@@ -2,7 +2,7 @@
 title: Storage Modules
 description: Write your own custom storage module
 published: true
-date: '2027-01-01T20:22:26.097Z'
+date: '2027-01-01T20:22:56.450Z'
 tags:
   - dev
 editor: markdown
@@ -280,7 +280,7 @@ Each entry under `props` is a field in the administration area. The key must be 
 | default | The default value. | `abc` |
 | sensitive | Set to `true` for passwords and secret keys, to hide the value. | `true` |
 | credentialScope | Set to `true` for a field that decides where the secrets are sent, e.g. a server address. Changing it clears the saved secrets. | `true` |
-| enum | A list of values to choose from. Use `value\|Label` to display a different text than the value. **Omit if not needed.** | `['eu\|Europe', 'us\|United States']` |
+| enum | A list of values to choose from. **Omit if not needed.** | `['eu', 'us']` |
 | enumDisplay | How to display the `enum` values: `select` (default) or `buttons`. | `buttons` |
 | multiline | Set to `true` to display a large text box, e.g. for a private key. | `true` |
 | min | **For number fields only**, the lowest accepted value. | `1` |
@@ -288,6 +288,14 @@ Each entry under `props` is a field in the administration area. The key must be 
 | icon | Icon key matching one of the bundled `ultraviolet-*` icons. | `key` |
 | order | The position of the field in the form, from lowest to highest. | `1` |
 {.table-leading-col}
+
+To display a different text than the value in an `enum`, add a label after a `|` character:
+
+```yaml
+enum:
+  - eu|Europe
+  - us|United States
+```
 
 The values are available in every method as `target.config`, e.g. `target.config.apiKey`.
 
