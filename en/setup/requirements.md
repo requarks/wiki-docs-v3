@@ -2,7 +2,7 @@
 title: Requirements
 description: Prerequisites to install Wiki.js
 published: true
-date: '2027-01-01T20:37:00.345Z'
+date: '2027-01-01T20:40:23.956Z'
 tags:
   - setup
 editor: markdown
@@ -144,7 +144,8 @@ See below for example reverse proxy configurations:
 
 Cloudflare already forwards the necessary headers.
 
-**DO NOT** select the **Cloudflare** option when using a tunnel, as it's `cloudflared` that connects to the wiki. Select the option based on where `cloudflared` is running instead, e.g. **Proxy on the Same Server**, or **Docker, Kubernetes or a Load Balancer** if it's running in a container.
+> [!WARNING]
+> **DO NOT** select the **Cloudflare** option when using a tunnel, as it's `cloudflared` that connects to the wiki. Select the option based on where `cloudflared` is running instead, e.g. **Proxy on the Same Server**, or **Docker, Kubernetes or a Load Balancer** if it's running in a container.
 
 ### NGINX
 
