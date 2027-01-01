@@ -2,7 +2,7 @@
 title: Comments
 description: Write your own custom comments module
 published: true
-date: '2027-01-01T20:22:25.688Z'
+date: '2027-01-01T20:22:56.018Z'
 tags:
   - dev
 editor: markdown
@@ -114,10 +114,12 @@ Each entry under `props` is a field in the administration area. The key must be 
 | title | The human readable name of the field. | `Site ID` |
 | hint | A short helper text. | `As shown in the Acme dashboard.` |
 | default | The default value. | `abc` |
-| enum | A list of values to choose from. Use `value\|Label` to display a different text than the value. **Omit if not needed.** | `['light\|Light', 'dark\|Dark']` |
+| enum | A list of values to choose from. **Omit if not needed.** | `['light', 'dark']` |
 | icon | Icon key matching one of the bundled `ultraviolet-*` icons. | `key` |
 | order | The position of the field in the form, from lowest to highest. | `1` |
 {.table-leading-col}
+
+To display a different text than the value in an `enum`, add a label after a `|` character, e.g. `light|Light`.
 
 > [!CAUTION]
 > **DO NOT** ask for a password or a secret key. The settings are sent to the browser, where anyone can read them.
