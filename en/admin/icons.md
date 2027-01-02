@@ -2,7 +2,7 @@
 title: Icons
 description: Choose which icon sets can be used across the wiki
 published: true
-date: '2027-01-02T01:35:39.855Z'
+date: '2027-01-02T01:35:59.937Z'
 tags:
   - admin
 editor: markdown
@@ -66,7 +66,7 @@ If you deleted a set by mistake, simply add it again. Its icons are downloaded a
 
 There are 2 ways to use an icon:
 
-- With the **icon picker**, by clicking the <kbd>:la:icons:</kbd> button next to an icon field, e.g. in the [page properties](/guide/page-properties#icon) or the [navigation menu](/guide/navigation#edit-menu-items). Enter at least 2 characters to search. All searches must be in English.
+- With the **icon picker**, by clicking the <kbd>:la:icons:</kbd> button next to an icon field, e.g. in the [page properties](/guide/page-properties#icon) or the [navigation menu](/guide/navigation#edit-menu-items). Enter at least 2 characters to search. Search in English, as this is the language used for the names of the icons.
 - By entering its name in the [page content](/guide/markdown#icons), e.g. `:mdi:candy:` for :mdi:candy:
 
 To use your own image instead, select the **Image** tab in the icon picker.
