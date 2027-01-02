@@ -2,7 +2,7 @@
 title: SCIM Provisioning
 description: Let an identity provider create and deactivate accounts
 published: true
-date: '2027-01-02T01:30:24.083Z'
+date: '2027-01-02T01:30:52.364Z'
 tags:
   - admin
 editor: markdown
@@ -139,7 +139,7 @@ The following attributes are used:
 {.table-leading-col}
 
 > [!IMPORTANT]
-> Remove all other attributes from the attribute mapping of your identity provider, e.g. phone number, address or department. An update to one of these attributes is refused, along with the other changes sent in the same request.
+> Remove all other attributes from the attribute mapping of your identity provider, e.g. phone number, address or department. Otherwise, an update that includes one of them can be refused, along with the other changes sent in the same request.
 
 New accounts don't have a password and no welcome email is sent.
 
@@ -214,11 +214,11 @@ Look at the last request in the [Status](#status) section, or at the provisionin
 | `404` *SCIM provisioning is not enabled* | Click **Activate** on the **SCIM Provisioning** page. |
 | `409` | There is already a user with the same email address, or a group with the same name. |
 | `429` | Too many requests. Increase the number of **Requests allowed**. |
-| `503` | The site at this address is in [maintenance mode](/admin/general). |
+| `503` | The site at this address is in [maintenance mode](/admin/general#maintenance-mode). |
 {.table-leading-col}
 
 > [!NOTE]
-> Requests refused because of their address, the rate limit, the API key or maintenance mode are not displayed in the **Status** section. Look at the logs of your identity provider for these.
+> Requests refused because of their address, the rate limit, a missing API key or a missing permission are not displayed in the **Status** section. Look at the logs of your identity provider for these.
 
 All changes made by the identity provider are recorded in the [audit log](/admin/audit).
 
