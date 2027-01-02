@@ -2,7 +2,7 @@
 title: Basics
 description: Learn the basics of Wiki.js
 published: true
-date: '2026-12-24T14:54:04.960Z'
+date: '2027-01-02T02:10:57.893Z'
 tags:
   - user-guide
 editor: markdown
@@ -18,7 +18,7 @@ dateCreated: '2026-08-13T22:40:50.191Z'
 The site header is present on all pages.
 
 - The left section contains the site logo and title. You can always **return to the homepage** by clicking the logo.
-- The middle section is the [search](/guide/search) bar. Enter a term and press <kbd>Enter</kbd> to [search](/guide/search) for that term across the wiki. You can also press <kbd>Ctrl/Cmd</kbd> + <kbd>K</kbd> to quickly focus the search bar and start typing.
+- The middle section is the [search](/guide/search) bar. Enter a term and press <kbd>Enter</kbd> to [search](/guide/search) for that term across the wiki. You can also press :block-kbd[Ctrl+K] to quickly focus the search bar and start typing.
 - The right section contains links to features of the wiki:
   - Click *:la:plus-circle:*{.text-blue} to create a new page. You'll be prompted to select the [editor](/guide/editors) to use.
   - Click *:mdi:museum-outline:*{.text-positive} to access the [File Manager](/guide/file-manager) *(to manage pages and assets)*, the [Glossary](/guide/glossary), Data Rooms, Notes, [Tags](/guide/tags) and Tools.
