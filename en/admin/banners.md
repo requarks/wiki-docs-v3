@@ -2,7 +2,7 @@
 title: Banners
 description: Display banners at the top of pages based on their tags
 published: true
-date: '2027-01-02T01:49:40.630Z'
+date: '2027-01-02T02:02:21.835Z'
 tags:
   - admin
 editor: markdown
@@ -65,7 +65,7 @@ The pages themselves are not modified. Banners appear or disappear as soon as th
 - **Delete a banner**: Click the <kbd>:la:trash:</kbd> button next to it. The tags stay on the pages.
 
 > [!IMPORTANT]
-> Banners are not updated when a tag is renamed or deleted from the **Administration Area** :la:arrow-right: **Tags** page. You are warned if an enabled banner uses the tag, so that you can edit the banner afterwards.
+> Banners are not updated when a tag is renamed or deleted from the [Tags](/admin/tags) page of the **Administration Area**. You are warned if an enabled banner uses the tag, so that you can edit the banner afterwards.
 
 # Permissions
 
