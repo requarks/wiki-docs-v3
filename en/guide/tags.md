@@ -2,7 +2,7 @@
 title: Tags
 description: Organize your pages using tags
 published: true
-date: '2027-01-02T02:03:00.428Z'
+date: '2027-01-02T02:03:33.407Z'
 tags:
   - user-guide
 editor: markdown
@@ -83,7 +83,7 @@ In addition to finding pages, tags can be used to:
 - **List pages**: The [Index](/guide/blocks/index) content block can list the pages that have certain tags.
 - **Display a banner**: An administrator can set up [banners](/admin/banners) that are displayed at the top of all pages with a certain tag, e.g. `deprecated`.
 - **Control access**: An administrator can use tags in [page rules](/admin/permissions#page-rules) to decide who can access a page.
-- **Require a review**: An administrator can use tags in [approval](/admin/approvals) rules.
+- **Accept edit suggestions**: An administrator can use tags in [approval](/admin/approvals) rules to choose which pages accept [suggestions](/guide/suggest-edits) from readers, and who reviews them.
 
 > [!WARNING]
 > Adding or removing a tag can therefore change who can see or edit a page. If you're not sure what a tag is used for, ask your administrator.
