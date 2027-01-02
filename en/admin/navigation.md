@@ -2,7 +2,7 @@
 title: Navigation
 description: Manage the navigation menus of your wiki site
 published: true
-date: '2027-01-02T01:57:02.126Z'
+date: '2027-01-02T01:57:36.951Z'
 tags:
   - admin
 editor: markdown
@@ -35,7 +35,7 @@ Click the **Edit** button next to a menu to change its items. See [Edit Menu Ite
 
 ## Delete a Menu
 
-Click the <kbd>:la:trash:</kbd> button next to a menu to delete it. Pages that were using it now use the menu of their nearest parent.
+Click the <kbd>:la:trash:</kbd> button next to a menu to delete it. Pages that were using it now use the menu of their nearest parent. Menu items that open the deleted menu are no longer shown to users, but you should remove them.
 
 The root menu of a locale can't be deleted. To hide it, go to the homepage and set its navigation to [**Hide**](/guide/navigation#root).
 
@@ -66,7 +66,7 @@ Automations keep your menus up to date when the content of your site changes.
 | :-- | :-- |
 | Add New Pages to Direct Parent Menu | When a page is created, add a link to it in the [direct parent menu](#direct-parent-menu). |
 | Remove Pages from Direct Parent Menu on Delete | When a page or folder is deleted, remove it from the direct parent menu. |
-| Migrate Link from Direct Parent Menu on Page Move | When a page or folder is moved, move its link to the direct parent menu of its new location. If there isn't one, the link is removed. Links in other menus are updated to the new location. |
+| Migrate Link from Direct Parent Menu on Page Move | When a page or folder is moved, move its link to the direct parent menu of its new location. If there isn't one, the link is removed. If a moved page had no link, a new one is added. Links in other menus are updated to the new location. |
 | Update Link Labels on Page/Folder Title Change | When the title of a page or folder changes, update the links to it in all menus. The same applies to the icon of a page. Labels and icons that you customized are not changed. |
 | Create Menu on Folder Creation | When a folder is created, give it its own empty menu. If **Add New Pages to Direct Parent Menu** is also on, an item that opens this new menu is added to the direct parent menu. |
 | Delete Menu When Orphaned | Every hour, delete the menus that are not used by any page or folder and not opened by any menu item. Root menus are never deleted. |
@@ -74,6 +74,9 @@ Automations keep your menus up to date when the content of your site changes.
 {.table-leading-col}
 
 Automations only apply to future changes. Turning them on doesn't add existing pages to your menus.
+
+> [!WARNING]
+> When **Delete Menu When Orphaned** is on and you change the navigation of a page from **Override** to **Inherit** or **Hide**, its menu is deleted within an hour. Turn off this option first if you plan to use the menu again later.
 
 ### Direct Parent Menu
 
