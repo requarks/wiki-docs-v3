@@ -2,7 +2,7 @@
 title: Profile
 description: Manage your user info and settings
 published: true
-date: '2027-01-02T01:45:07.743Z'
+date: '2027-01-02T01:45:33.435Z'
 tags:
   - user-guide
 editor: markdown
@@ -170,6 +170,9 @@ A token never gives access to the administration area, even if you are an admini
 > Make sure to save the token in a safe place. It will not be shown again!
 
 Refer to the [API](/dev/api) page to learn how to use a token.
+
+> [!NOTE]
+> Tokens only work while the API is enabled on your wiki. A message is shown at the top of the page if it is turned off.
 
 ## Delete a Token
 
