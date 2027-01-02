@@ -2,7 +2,7 @@
 title: Security
 description: Configure security settings
 published: true
-date: '2027-01-02T00:41:20.632Z'
+date: '2027-01-02T00:51:13.609Z'
 tags:
   - admin
 editor: markdown
@@ -27,7 +27,6 @@ Changes apply as soon as you click **Apply**, except for the settings marked wit
 | Parameter | Description | Default |
 | :-- | :-- | :-- |
 | Enforce Same-Origin Referrer Policy :la:redo-alt: | When enabled, browsers only send the address of the current page along with requests to the wiki itself, never to other websites. When disabled, it's not sent at all. | :white_check_mark: |
-| Block Open Redirect | Reserved for future use. This option currently has no effect. | :white_check_mark: |
 | Force Asset Download for Unsafe Extensions | Files that are not images are downloaded instead of being opened in the browser. This prevents malicious files from running in the browser of your visitors. | :white_check_mark: |
 | Refuse Unknown Hostnames | Only answer API requests sent to the hostname of one of your sites. This prevents a malicious website from reading your wiki through the browser of a visitor. Requests using an API key or a personal access token are always accepted. | :white_check_mark: |
 {.table-leading-col}
@@ -60,7 +59,6 @@ https://*.example.org
 | Parameter | Description | Default |
 | :-- | :-- | :-- |
 | Max Upload Size :la:redo-alt: | The maximum size of a single file, e.g. `50 MB`. | `10 MB` |
-| Max Files per Upload | Reserved for future use. This option currently has no effect. | `20` |
 | Scan and Sanitize SVG Uploads | Remove scripts and any other unsafe content from SVG files when they are uploaded. Files uploaded before enabling this option are not changed. | :white_check_mark: |
 {.table-leading-col}
 
