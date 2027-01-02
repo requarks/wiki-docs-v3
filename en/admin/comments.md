@@ -1,8 +1,8 @@
 ---
 title: Comments
-description: Choose how readers discuss the pages of this site
+description: Choose how readers discuss the pages of your wiki site
 published: true
-date: '2027-01-02T01:53:23.410Z'
+date: '2027-01-02T01:56:36.057Z'
 tags:
   - admin
 editor: markdown
