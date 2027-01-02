@@ -2,7 +2,7 @@
 title: Navigation
 description: Manage the sidebar navigation
 published: true
-date: '2026-10-14T08:02:14.006Z'
+date: '2027-01-02T01:58:56.387Z'
 tags:
   - user-guide
 editor: markdown
@@ -17,6 +17,15 @@ Additionally, the following buttons are present at the top:
 
 - The **:la:globe: Locale** button to switch between locales *(shown if the [Show Locale Menu](/admin/locale#site-locale-settings) option is enabled)*.
 - The **:la:sitemap: Browse** button to quickly navigate via the site hierarchy *(shown if the [Allow Browsing](/admin/general#features) option is enabled)*.
+
+Depending on the page you're on, the following elements are also added automatically above the menu items. They can't be edited:
+
+- **In this folder**: The pages located under the current page, up to 50. For example, on the page `guides`, it lists `guides/install` and `guides/upgrade`. Only the pages you can read are listed. Not shown on blogs and feedback boards.
+- **:la:arrow-up: Go up**: A link to the page or folder above the one the current menu belongs to. Not shown in the root menu.
+- **:la:arrow-left: Go back**: Shown instead of **Go up** after opening another menu from a [Menu](#menu) item. Click it to return to the previous menu.
+
+> [!NOTE]
+> An administrator can turn off **In this folder** and **Go up** for the whole site. See [Navigation Administration](/admin/navigation#general).
 
 # Hierarchy / Visibility Modes
 
@@ -52,14 +61,17 @@ Click the orange <kbd>**:mdi:playlist-edit: Edit Menu Items**</kbd> button to op
 
 ![Edit Menu Items](/guide/images/navigation-ui-edit-overlay.png =820x){.shadow-md}
 
-Click the green <kbd>**:la:plus-circle: Add**</kbd> button to add one of: header, link or separator.
+Click the green <kbd>**:la:plus-circle: Add**</kbd> button to add one of: header, link, menu or separator.
 
 - Click on a menu item to **edit** it.
 - Menu items can be **re-ordered** by dragging the :mdi:drag-horizontal: handle.
 - Right-click on a menu item to **duplicate**, **nest**/**unnest** or **delete** it.
-- Click the <kbd>:la:ellipsis-v:</kbd> button to access the <kbd>**:la:trash-alt: Clear All Items**</kbd> option.
+- Click the <kbd>:la:ellipsis-v:</kbd> button to [sort](#smart-sort), [export or import](#export-import) the menu, or to remove all its items using <kbd>**:la:trash-alt: Clear All Items**</kbd>.
 
 Any change is only persisted upon clicking the <kbd>**:la:check: Save**</kbd> button.
+
+> [!TIP]
+> Links can be added, moved and removed automatically when pages are created, moved and deleted. An administrator can turn this on or off for the whole site. See [Automations](/admin/navigation#automations).
 
 ## Header
 
@@ -83,7 +95,7 @@ Any change is only persisted upon clicking the <kbd>**:la:check: Save**</kbd> bu
 
 ### Submenu
 
-To create submenus, first create a normal link menu item to act as a the submenu trigger. Then create a second link menu item under it and click the <kbd>:mdi:format-indent-increase: Nest Item</kbd> to indent it. It is now nested under the first link and will only appear upon clicking the first link. You can nest any number of menu items.
+To create submenus, first create a normal link menu item to act as the submenu trigger. Then create a second link menu item under it and click the <kbd>:mdi:format-indent-increase: Nest Item</kbd> to indent it. It is now nested under the first link and will only appear upon clicking the first link. You can nest any number of menu items.
 
 A nested link without a normal link or another nested link above it will be shown in red as invalid.
 
@@ -106,5 +118,29 @@ The **Menu** type shows a link (or combo Link + Chevron) to another navigation m
 | :-- | :-- |
 | Visibility | Whether to show the menu item to everyone or just selected groups. |
 {.table-leading-col}
+
+## Smart Sort
+
+Click the <kbd>:la:ellipsis-v:</kbd> button, then <kbd>**:mdi:sort-alphabetical-ascending: Smart Sort**</kbd> to sort the menu items alphabetically.
+
+- Headers and separators stay where they are. The items between them are sorted separately.
+- Nested links move with the link above them and are sorted among themselves.
+
+## Export / Import
+
+Use this feature to copy a menu to another page, locale, site or wiki, or to keep a backup of it.
+
+::block-steps
+1. Open the menu to copy, click the <kbd>:la:ellipsis-v:</kbd> button, then <kbd>**:mdi:export: Export**</kbd>. The menu is saved as a `navigation.json` file, including any change you haven't saved yet.
+2. Open the menu to copy it to, click the <kbd>:la:ellipsis-v:</kbd> button, then <kbd>**:mdi:import: Import**</kbd> and select the file.
+3. If the menu already has items, choose between **Replace All Items** and **Add After Existing Items**.
+4. Check the imported items, then click <kbd>**:la:check: Save**</kbd>.
+::
+
+> [!IMPORTANT]
+> Check the following after importing a menu from another locale, site or wiki:
+> - **Links** are not changed. Make sure that their target exists.
+> - **Menu** items are linked to the menu at the same path. If there isn't one, you must select another **Menu Target** before saving.
+> - **Visibility** groups are matched by name. An item limited to groups that don't exist is hidden from everyone until you change its visibility.
 
 
