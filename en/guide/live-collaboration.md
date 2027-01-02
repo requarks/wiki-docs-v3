@@ -2,7 +2,7 @@
 title: Live Collaboration
 description: Write pages with other users in real-time
 published: true
-date: '2027-01-02T02:25:43.282Z'
+date: '2027-01-02T02:25:52.162Z'
 tags:
   - user-guide
   - editing
@@ -124,5 +124,12 @@ This message only appears on extremely large pages. You can continue editing and
 
 ## You are no longer allowed to edit this page collaboratively
 
-Your permissions have changed, or collaborative editing was disabled, since you opened the editor. Contact your administrator if you think this is a mistake.
+You are disconnected from the other users, because of one of the following:
+
+- You no longer have the permission to edit the page.
+- Collaborative editing was disabled.
+- The site is now in maintenance mode.
+- The page was deleted.
+
+Contact your administrator if you think this is a mistake.
 
