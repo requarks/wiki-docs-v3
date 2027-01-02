@@ -2,7 +2,7 @@
 title: OIDC / OpenID Connect
 description: Authentication strategy
 published: true
-date: '2026-11-16T08:28:12.064Z'
+date: '2027-01-02T01:08:51.284Z'
 tags:
   - admin
   - auth
@@ -36,6 +36,7 @@ Unless there's a dedicated strategy for your authentication provider already (e.
 | :mdi:subdirectory-arrow-right: Pass access token via GET query string to User Info Endpoint | Pass the access token in an `access_token` parameter attached to the GET query string of the User Info Endpoint URL. Otherwise the access token will be passed in the Authorization header. | :x: |
 | :mdi:subdirectory-arrow-right: JSON Web Key Set URL | Where the keys that signed the ID token are published. Without it the ID token cannot be verified and logins are refused. |  |
 | :mdi:subdirectory-arrow-right: Logout URL | Optional - Where the browser is sent once the wiki has logged somebody out, so that the provider's own session ends too — its `end_session_endpoint`. Discovery finds this on its own, which is why it is only asked for here. Without it, signing out leaves the provider still signed in and the next login goes through without a password being asked for. |  |
+| Return After Logout | Ask the provider to send users back to the wiki after they logout, to the **Logout Redirect** of their group or of the [site](/admin/login#after-logout). Otherwise, they stay on the provider's signed-out page. You must first register the full URL *(e.g. `https://wiki.example.com/`)* with the provider as a post-logout redirect URI, including the one of each group that has its own. Otherwise, the provider shows an error instead of logging out. | :x: |
 | Scopes | Space-separated. `openid` is required; `email` is what an account is matched on here. | `openid profile email` |
 | Use ACR Values | Optional - Ask the provider for a particular kind of sign-in — two-factor, a smart card, a specific policy — by naming the authentication context this wiki wants. |  |
 | :mdi:subdirectory-arrow-right: ACR Values | Space-separated Authentication Context Class References, most preferred first, as the provider documents them. e.g. `urn:mace:incommon:iap:silver`, or a policy name the provider defines. |  |
