@@ -2,7 +2,7 @@
 title: Comments
 description: Choose how readers discuss the pages of this site
 published: true
-date: '2027-01-02T01:52:46.014Z'
+date: '2027-01-02T01:53:23.410Z'
 tags:
   - admin
 editor: markdown
@@ -82,7 +82,7 @@ By default, the **Users** group can read and write comments on all pages. Guests
 
 ### Guests
 
-To let visitors comment without an account, allow **Read Pages**, **Read Comments** and **Write Comments** in the page rules of the **Guests** group.
+To let visitors comment without an account, allow **Read Pages**, **Read Comments** and **Write Comments** in the page rules of the **Guests** group. This group has a default rule that denies these permissions on all pages: change it to **Allow**, or add an **Allow** rule for a more specific path.
 
 - Guests must enter a name and an email address. The email address is never displayed.
 - Guests can't add annotations, or edit and delete their comments.
