@@ -2,7 +2,7 @@
 title: Security
 description: Configure security settings
 published: true
-date: '2027-01-01T21:03:26.962Z'
+date: '2027-01-02T00:41:20.632Z'
 tags:
   - admin
 editor: markdown
@@ -80,8 +80,8 @@ CORS (Cross-Origin Resource Sharing) lets the scripts of other websites call the
 {.table-leading-col}
 
 > [!IMPORTANT]
-> - For **Hostnames Whitelist**, enter the full origin including `https://`, e.g. `https://app.example.com`. A hostname alone will not match.
-> - For **Regex Pattern Match**, the pattern is also compared to the full origin. Always start it with `^` and end it with `$`, e.g. `^https://[a-z]+\.example\.com$`. Otherwise, a website such as `https://app.example.com.malicious.site` could match as well.
+> - For **Hostnames Whitelist**, enter a hostname, e.g. `app.example.com`. Only HTTPS is allowed, unless you start the entry with `http://`, e.g. `http://localhost:8080`. Include the port if it's not the default one. Subdomains must be entered separately, as paths and wildcards are not supported.
+> - For **Regex Pattern Match**, the pattern is compared to the full origin, e.g. `https://app.example.com`. Always start it with `^` and end it with `$`, e.g. `^https://[a-z]+\.example\.com$`. Otherwise, a website such as `https://app.example.com.malicious.site` could match as well.
 
 ## HSTS
 
