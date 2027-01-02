@@ -2,7 +2,7 @@
 title: Storage
 description: Choose where the content of your wiki is stored and served from
 published: true
-date: '2027-01-02T01:12:03.976Z'
+date: '2027-01-02T01:12:33.952Z'
 tags:
   - admin
 editor: markdown
@@ -371,7 +371,7 @@ Files can't be served from this target. Use it to keep a copy of your content.
 | Password | The password, when using the **Password** method. | |
 | Accept Any Host Key | [See below](#ssh-host-keys). | :x: |
 | Known Host Keys | [See below](#ssh-host-keys). | |
-| Base Directory Path | The folder to store content in. It must already exist and the user must be able to write to it. Each site must use a different folder. | `/var/wiki` |
+| Base Directory Path | The folder to store content in. It must already exist and the user must be able to write to it. Each site must use a different folder, unless **Add Site ID Prefix** is on. | `/var/wiki` |
 {.table-leading-col}
 
 ## SSH Host Keys
