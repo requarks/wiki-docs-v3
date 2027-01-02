@@ -2,7 +2,7 @@
 title: Tags
 description: Organize your pages using tags
 published: true
-date: '2027-01-02T02:03:33.407Z'
+date: '2027-01-02T02:05:49.272Z'
 tags:
   - user-guide
 editor: markdown
@@ -33,7 +33,7 @@ If the page has no tags yet, the **Tags** section isn't shown in the sidebar. Us
 
 > [!TIP]
 > - Use existing tags when possible. Uppercase and lowercase letters make different tags: `Network` and `network` are 2 separate tags.
-> - Use lowercase words separated by hyphens, e.g. `getting-started`. Tags with spaces can't be used in the search bar.
+> - Use lowercase words separated by hyphens, e.g. `getting-started`. They are easier to type when searching.
 
 # Browse by Tags
 
@@ -67,6 +67,7 @@ Type `#` followed by a tag in the [search](/guide/search) bar to only get pages 
 | `#network` | Pages with the `network` tag. |
 | `#network #linux` | Pages with both the `network` and `linux` tags. |
 | `firewall #network` | Pages with the `network` tag that contain the word *firewall*. |
+| `#"getting started"` | Pages with the `getting started` tag. Quotes are required if the tag contains spaces. |
 {.table-leading-col}
 
 The most popular tags are suggested when you click in the search bar. Click on one to add it to your search.
