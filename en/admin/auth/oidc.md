@@ -2,7 +2,7 @@
 title: OIDC / OpenID Connect
 description: Authentication strategy
 published: true
-date: '2027-01-02T01:09:39.510Z'
+date: '2027-01-02T01:09:45.567Z'
 tags:
   - admin
   - auth
@@ -29,8 +29,8 @@ Unless there's a dedicated strategy for your authentication provider already (e.
 | Client ID | Application Client ID, as the provider issued it. |  |
 | Client Secret | Application Client Secret, as the provider issued it. |  |
 | Issuer | The provider's issuer URL, e.g. `https://id.example.com`. Everything else is discovered from it. |  |
-| Use Discovery | Read the endpoints and signing keys from the issuer's `/.well-known/openid-configuration`. Turn off only for a provider that does not publish one, and fill in the endpoints below. | :white_check_mark: |
 | Allow Insecure HTTP | Allow requests to the provider to use plain `http://` URLs. Otherwise, the provider must use `https://`. These requests carry the client secret and the tokens, which anything between the wiki and the provider can read over plain HTTP. Turn on only for a provider on a network you trust, such as a test server. | :x: |
+| Use Discovery | Read the endpoints and signing keys from the issuer's `/.well-known/openid-configuration`. Turn off only for a provider that does not publish one, and fill in the endpoints below. | :white_check_mark: |
 | :mdi:subdirectory-arrow-right: Authorization Endpoint URL | Where the browser is sent to log in. |  |
 | :mdi:subdirectory-arrow-right: Token Endpoint URL | Where the authorization code is exchanged for tokens. |  |
 | :mdi:subdirectory-arrow-right: User Info Endpoint URL | Optional - the ID token alone can carry everything needed. |  |
