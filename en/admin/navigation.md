@@ -2,7 +2,7 @@
 title: Navigation
 description: Manage the navigation menus of your wiki site
 published: true
-date: '2027-01-02T01:57:36.951Z'
+date: '2027-01-02T01:57:42.020Z'
 tags:
   - admin
 editor: markdown
@@ -76,7 +76,7 @@ Automations keep your menus up to date when the content of your site changes.
 Automations only apply to future changes. Turning them on doesn't add existing pages to your menus.
 
 > [!WARNING]
-> When **Delete Menu When Orphaned** is on and you change the navigation of a page from **Override** to **Inherit** or **Hide**, its menu is deleted within an hour. Turn off this option first if you plan to use the menu again later.
+> When **Delete Menu When Orphaned** is on and you change the navigation of a page from **Override** to **Inherit** or **Hide**, its menu is deleted within an hour, unless a menu item opens it. Turn off this option first if you plan to use the menu again later.
 
 ### Direct Parent Menu
 
