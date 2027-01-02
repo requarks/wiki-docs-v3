@@ -2,7 +2,7 @@
 title: Profile
 description: Manage your user info and settings
 published: true
-date: '2027-01-02T01:45:33.435Z'
+date: '2027-01-02T02:18:48.652Z'
 tags:
   - user-guide
 editor: markdown
@@ -128,7 +128,7 @@ Select which notifications to receive and whether to receive them via **In-App**
 Click **Turn off all emails** to only receive in-app notifications.
 
 > [!NOTE]
-> Your wiki administrator chooses which notifications are offered and whether they can be sent by email. Some of the above may not be shown.
+> Your wiki administrator chooses which [notifications](/admin/notifications) are offered and whether they can be sent by email. Some of the above may not be shown.
 
 # Personal Access Tokens
 
