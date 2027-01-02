@@ -2,7 +2,7 @@
 title: Search
 description: Search across all pages and filter results
 published: true
-date: '2027-01-02T02:05:49.094Z'
+date: '2027-01-02T02:08:02.218Z'
 tags:
   - user-guide
 editor: markdown
@@ -11,7 +11,7 @@ dateCreated: '2026-08-27T06:17:53.011Z'
 
 # Overview
 
-The search bar in the site header finds pages by their title, description and contents. Click on it, or press <kbd>Ctrl</kbd> + <kbd>K</kbd> from any page, and start typing.
+The search bar in the site header finds pages by their title, description and contents. Click on it, or press <kbd>Ctrl/Cmd</kbd> + <kbd>K</kbd> from any page, and start typing.
 
 - **Go directly to a page**: As you type, pages with a matching title or path are suggested. Click on one to open it, or select it with the arrow keys and press <kbd>Enter</kbd>. Only pages in your current language are suggested.
 - **Search all contents**: Press <kbd>Enter</kbd> without selecting a suggestion to open the search results.
