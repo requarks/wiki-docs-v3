@@ -2,7 +2,7 @@
 title: Storage
 description: Choose where the content of your wiki is stored and served from
 published: true
-date: '2027-01-02T01:25:01.455Z'
+date: '2027-01-02T01:25:23.369Z'
 tags:
   - admin
 editor: markdown
@@ -170,7 +170,7 @@ The options in the **Configuration** tab apply to all the targets of the site.
 {.table-leading-col}
 
 > [!IMPORTANT]
-> Changing one of the prefix options doesn't move the content that is already stored. Run the **Export Everything** action *(**Add Untracked Changes** for Git)* to store it again at the new location.
+> Changing one of the prefix options doesn't move the content that is already stored. Run the **Export Everything** action *(**Add Untracked Changes** for Git)* to store it again at the new location. This only works for files that are also stored on another target, such as the database. Otherwise, you must move them to the new location yourself.
 
 ## File Structure
 
