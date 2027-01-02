@@ -2,7 +2,7 @@
 title: Login
 description: Configure the login user experience of your wiki site
 published: true
-date: '2027-01-02T01:05:59.794Z'
+date: '2027-01-02T01:06:22.092Z'
 tags:
   - admin
 editor: markdown
@@ -26,7 +26,7 @@ All the strategies enabled under **Administration Area** :la:arrow-right: **Auth
 - Drag the providers using the handle on the left to change their order. Providers with a username / password form are always displayed above the others, regardless of their position.
 
 > [!WARNING]
-> Hiding a provider doesn't disable it. Anyone can still display it and use it to login. To prevent its use entirely, disable the strategy under **Administration Area** :la:arrow-right: **Authentication** instead. This affects all sites.
+> Hiding a provider doesn't disable it. Anyone can still display it and use it to login. To prevent its use entirely, disable the strategy under **Administration Area** :la:arrow-right: **Authentication** instead. This affects all sites. The built-in local authentication can't be disabled, only hidden.
 
 ## Show Hidden Providers
 
