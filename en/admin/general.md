@@ -2,7 +2,7 @@
 title: General
 description: Configure the main settings of your wiki
 published: true
-date: '2027-01-02T01:01:56.443Z'
+date: '2027-01-02T01:50:46.131Z'
 tags:
   - admin
 editor: markdown
@@ -128,7 +128,7 @@ Example:
 ::
 
 > [!TIP]
-> To only display a banner on some pages, use the **Administration Area** :la:arrow-right: **Banners** page instead. It displays banners based on the tags of a page.
+> To only display a banner on some pages, use the **Administration Area** :la:arrow-right: [**Banners**](/admin/banners) page instead. It displays banners based on the tags of a page.
 
 ## Maintenance Mode
 
