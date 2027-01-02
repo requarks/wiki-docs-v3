@@ -2,7 +2,7 @@
 title: General
 description: Configure the main settings of your wiki
 published: true
-date: '2027-01-02T01:50:46.131Z'
+date: '2027-01-02T02:18:48.148Z'
 tags:
   - admin
 editor: markdown
@@ -47,7 +47,7 @@ These settings only apply to the site currently selected in the left sidebar. Se
 | Allow Data Rooms | Can users share files and write documents in private, temporary spaces? See [Data Rooms](#data-rooms) below. Requires **Allow Collaborative Editing**. | :x: |
 | Allow Comments | Can users leave comments on pages? Can be restricted using Page Rules. | :white_check_mark: |
 | Allow Last Edited By | Can the name of the last person who edited a page be displayed? Can be turned off for a single page in the [Page Properties](/guide/page-properties#show-last-edited-by). | :white_check_mark: |
-| Allow Notifications | Should users be notified about the pages they watch, replies, mentions and suggestions to review? Each user can choose what they receive in their [profile](/guide/profile). | :white_check_mark: |
+| Allow Notifications | Should users be notified about the pages they watch, replies, mentions and suggestions to review? Each user can choose what they receive in their [profile](/guide/profile#notifications). See [Notifications](/admin/notifications) for the settings that apply to all sites. | :white_check_mark: |
 | Allow Ratings | Can logged in users rate the pages they can read? Select **Thumbs** *(up or down)* or **Stars** *(1 to 5)*. Can be turned off for a single page in the [Page Properties](/guide/page-properties#allow-ratings). | **Off** |
 | Allow Search | Can users search for content they have read access to? The search input field will be hidden when off. | :white_check_mark: |
 | Glossary | Should the [glossary](/guide/glossary) be available? Who can read and edit it is set using Page Rules. | :white_check_mark: |
