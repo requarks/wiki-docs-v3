@@ -2,7 +2,7 @@
 title: SCIM Provisioning
 description: Let an identity provider create and deactivate accounts
 published: true
-date: '2027-01-02T01:30:52.364Z'
+date: '2027-01-02T01:32:42.424Z'
 tags:
   - admin
 editor: markdown
@@ -144,7 +144,7 @@ The following attributes are used:
 New accounts don't have a password and no welcome email is sent.
 
 > [!NOTE]
-> A new account isn't part of any group and [can't view anything](/admin/permissions). Make sure your identity provider also sends [groups](#groups), or that your authentication strategy assigns them using [Map Groups](/admin/auth/oidc#group-mapping).
+> A new account isn't part of any group and [can't view anything](/admin/permissions). Make sure your identity provider also sends [groups](#groups), or that your authentication strategy assigns them using [Map Groups](/admin/auth/oidc#group-mapping). These groups must also have [page rules](/admin/permissions#page-rules).
 
 ## Existing Accounts
 
@@ -173,8 +173,8 @@ Accounts that are not managed by the directory can't be deleted by the identity 
 
 The identity provider can create groups, rename them and manage their members. What a group is allowed to do is always set in the wiki, under **Administration Area** :la:arrow-right: [**Groups**](/admin/groups).
 
-> [!WARNING]
-> A group created by the identity provider starts with the same default page rule as any new group. Its members **can view all pages and assets, on all sites**. Change its [page rules](/admin/permissions#page-rules) if this is not what you want, or turn off **Let the directory create groups** and create the groups yourself first.
+> [!IMPORTANT]
+> A group created by the identity provider starts without any permission or page rule. It doesn't give access to anything until you add [page rules](/admin/permissions#page-rules) to it.
 
 - To use a group that already exists in the wiki, it must have the same name in the identity provider. Members you added yourself may be removed by the next sync.
 - Groups inside other groups are not supported. Only send groups that directly contain users.
