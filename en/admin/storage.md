@@ -2,7 +2,7 @@
 title: Storage
 description: Choose where the content of your wiki is stored and served from
 published: true
-date: '2027-01-02T01:12:33.952Z'
+date: '2027-01-02T01:25:01.455Z'
 tags:
   - admin
 editor: markdown
@@ -75,6 +75,19 @@ Select which types of content are stored on each target:
 > The wiki only looks for a file on the enabled targets where its content type is selected. Before you disable a target or clear a content type, make sure that the files are also stored on another target. Otherwise, they will no longer be available.
 >
 > The same applies when you change the **Large File Size Threshold**, as some files will then have a different content type.
+
+If one of these changes affects existing files, you're asked to confirm before it's saved. The number of files is displayed for each case:
+
+| Message | What to do |
+| :-- | :-- |
+| Files will no longer be available | No other target has these files. Click **Go Back** and copy them to another target first. |
+| Files will only be available if they were already copied to another target | Another target stores this content type, but the wiki can't tell if it has the older files. If you're not sure, click **Go Back** and run its **Export Everything** action first *(**Add Untracked Changes** for Git)*. |
+{.table-leading-col}
+
+No file is deleted if you click **Save Anyway**. Undo the change to make the files available again.
+
+> [!NOTE]
+> There is no confirmation when you change the location of a target, such as its bucket or folder, or one of the prefix options in the [Configuration](#configuration) tab. Files that are only stored at the previous location will no longer be available, unless you move them yourself.
 
 ## Actions
 
