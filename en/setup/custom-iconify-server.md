@@ -2,7 +2,7 @@
 title: Custom Iconify Server
 description: How to setup your own Iconify server
 published: true
-date: '2026-11-15T03:46:13.344Z'
+date: '2027-01-02T01:37:51.619Z'
 tags: []
 editor: markdown
 dateCreated: '2026-11-15T02:15:56.801Z'
@@ -14,7 +14,10 @@ You may want to run your own instance of the [Iconify API server](https://iconif
 - for use in an offline environment
 - to use your own private icon sets
 
-By default, Wiki.js calls the public `api.iconify.com` endpoint to search and fetch icons. You can override this endpoint by setting the `icons.apiUrl` parameter in your `config.yml` or using the `ICONIFY_API_URL` environment variable when using the docker image.
+By default, Wiki.js calls the public `api.iconify.design` endpoint to search and fetch icons. You can override this endpoint by setting the `icons.apiUrl` parameter in your `config.yml` or using the `ICONIFY_API_URL` environment variable when using the docker image.
+
+> [!IMPORTANT]
+> The `offline` option in your [`config.yml`](/setup/config#reference) *(or the `OFFLINE` environment variable when using the docker image)* must be set to `false`, even in an offline environment. Otherwise, the wiki doesn't connect to any Iconify server, including your own.
 
 # Setup
 
