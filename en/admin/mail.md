@@ -2,7 +2,7 @@
 title: Mail Configuration
 description: Configure the mail server to send emails from Wiki.js
 published: true
-date: '2027-01-01T21:00:33.831Z'
+date: '2027-01-02T02:18:48.493Z'
 tags:
   - admin
 editor: markdown
@@ -12,6 +12,9 @@ dateCreated: '2026-08-11T05:45:43.835Z'
 You must configure the access to a mail server in order to receive emails from Wiki.js. This is required to send important emails like password resets, account confirmations, welcome emails, notifications, etc.
 
 At a minimum, a **Sender Email** and a **Host** must be set. No email is sent until both are.
+
+> [!TIP]
+> To choose which notifications can be emailed and how often, see [Notifications](/admin/notifications).
 
 # Configuration
 
